@@ -1,0 +1,4017 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>정직한 폰가게</title>
+  <meta name="description" content="2027년 릴스 콘텐츠 보드 · 월별 기획안 · 일정 달력" />
+  <meta property="og:title" content="정직한 폰가게" />
+  <meta property="og:description" content="2027년 릴스 콘텐츠 보드 · 월별 기획안 · 일정 달력" />
+  <meta name="robots" content="noindex" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0A0A0C;
+      --surface: #16161A;
+      --surface-2: #1E1E24;
+      --surface-hover: #24242C;
+      --text: #F5F5F7;
+      --text-muted: #A8A8B3;
+      --text-subtle: #787886;
+      --border: #2C2C32;
+      --border-strong: #E4E4E9;
+      --accent: #FFFFFF;
+      --accent-text: #0A0A0C;
+
+      --link-bg: #152333;
+      --link-text: #8CC8FF;
+      --link-border: #264261;
+      --link-hover-bg: #1D3147;
+
+      --danger: #FF7B7B;
+      --danger-bg: #2D1618;
+      --danger-border: #59262A;
+
+      /* High-contrast dark-mode category pills */
+      --cat-info-bg: #142A40;
+      --cat-info-text: #7CC0FF;
+      --cat-info-border: #254E75;
+
+      --cat-humor-bg: #33270F;
+      --cat-humor-text: #FFD166;
+      --cat-humor-border: #5E4718;
+
+      --cat-promo-bg: #122E22;
+      --cat-promo-text: #6EE7B7;
+      --cat-promo-border: #22543E;
+
+      --cat-story-bg: #2A1833;
+      --cat-story-text: #D8A8FF;
+      --cat-story-border: #4E2B61;
+
+      /* Status pills */
+      --st-idea-bg: #222228;
+      --st-idea-text: #C4C4CE;
+      --st-idea-border: #363640;
+
+      --st-ref-bg: #152638;
+      --st-ref-text: #8CC8FF;
+      --st-ref-border: #254361;
+
+      --st-plan-bg: #132C22;
+      --st-plan-text: #6EE7B7;
+      --st-plan-border: #21503C;
+
+      --st-shoot-bg: #332610;
+      --st-shoot-text: #FFD166;
+      --st-shoot-border: #59431A;
+
+      --st-edit-bg: #2B1A36;
+      --st-edit-text: #D8A8FF;
+      --st-edit-border: #4F2E63;
+
+      --st-done-bg: #F5F5F7;
+      --st-done-text: #0A0A0C;
+      --st-done-border: #F5F5F7;
+
+      /* Calendar schedule types */
+      --ev-plan: #7CC0FF;
+      --ev-shoot: #FFD166;
+      --ev-edit: #D8A8FF;
+      --ev-upload: #6EE7B7;
+      --ev-meeting: #FF9F7A;
+      --ev-memo: #B4B4C0;
+
+      --radius: 12px;
+      --radius-sm: 8px;
+      --shadow-md: 0 18px 48px rgba(0, 0, 0, 0.6);
+      --transition: 150ms ease;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Pretendard", "Noto Sans KR", "Apple SD Gothic Neo", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 15px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--link-text);
+      text-decoration: none;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 28px 20px 72px;
+    }
+
+    /* Header */
+    .site-header {
+      border-top: 2px solid var(--border-strong);
+      border-bottom: 1px solid var(--border);
+      padding: 22px 0 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand-eyebrow {
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--text-subtle);
+      margin: 0 0 5px;
+    }
+
+    .brand-title {
+      font-size: 27px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      margin: 0;
+      color: var(--text);
+      line-height: 1.25;
+    }
+
+    .brand-subtitle {
+      margin: 6px 0 0;
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .sheet-link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      height: 36px;
+      padding: 0 13px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--link-border);
+      background: var(--link-bg);
+      color: var(--link-text);
+      font-size: 13px;
+      font-weight: 600;
+      transition: background var(--transition), border-color var(--transition);
+      white-space: nowrap;
+    }
+    .sheet-link-btn:hover {
+      background: var(--link-hover-bg);
+      border-color: var(--link-text);
+    }
+
+    /* Segmented Mode Toggle */
+    .mode-toggle {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 3px;
+      gap: 2px;
+    }
+    .mode-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 13px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all var(--transition);
+      white-space: nowrap;
+    }
+    .mode-btn:hover {
+      color: var(--text);
+    }
+    .mode-btn.active {
+      background: var(--text);
+      color: var(--bg);
+    }
+
+    .client-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 16px;
+      padding: 11px 15px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--text);
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+    body.mode-client .client-banner {
+      display: flex;
+    }
+    .client-banner strong {
+      color: var(--text);
+    }
+
+    /* Top-Level Primary Nav (above monthly tabs) */
+    .primary-nav {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 18px;
+      flex-wrap: wrap;
+    }
+    .primary-nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      height: 38px;
+      padding: 0 16px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all var(--transition);
+      white-space: nowrap;
+    }
+    .primary-nav-btn:hover {
+      border-color: #4D4D58;
+      color: var(--text);
+      background: var(--surface-2);
+    }
+    .primary-nav-btn.active {
+      background: var(--text);
+      border-color: var(--text);
+      color: var(--bg);
+    }
+    .primary-nav-btn.active .tab-count {
+      background: var(--bg);
+      color: var(--text);
+      border-color: var(--bg);
+    }
+
+    /* Tabs Navigation */
+    .tabs-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 1.5px solid var(--border);
+      margin-top: 16px;
+      flex-wrap: nowrap;
+    }
+
+    .tabs-list {
+      display: flex;
+      align-items: center;
+      gap: 1px;
+      overflow-x: auto;
+      scrollbar-width: thin;
+      scrollbar-color: #363640 transparent;
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+    .tabs-list::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 11px 11px;
+      cursor: pointer;
+      white-space: nowrap;
+      border-bottom: 2.5px solid transparent;
+      margin-bottom: -1.5px;
+      transition: color var(--transition), border-color var(--transition);
+    }
+    .tab-btn:hover {
+      color: var(--text);
+    }
+    .tab-btn.active {
+      color: var(--text);
+      border-bottom-color: var(--text);
+    }
+    .tab-btn.tab-divider {
+      margin-left: 8px;
+      padding-left: 16px;
+      border-left: 1px solid var(--border);
+    }
+    .tab-count {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 99px;
+      background: var(--surface-2);
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+      border: 1px solid var(--border);
+    }
+    .tab-btn.active .tab-count {
+      background: var(--text);
+      color: var(--bg);
+      border-color: var(--text);
+    }
+
+    .tabs-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding-bottom: 6px;
+    }
+
+    .tab-add-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      border: 1px dashed var(--border);
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: all var(--transition);
+      white-space: nowrap;
+    }
+    .tab-add-btn:hover {
+      border-color: var(--text);
+      color: var(--text);
+      background: var(--surface);
+    }
+
+    /* Admin Toolbar */
+    .admin-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 16px;
+      padding: 10px 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+    body.read-only .mode-toggle,
+    body.read-only .client-banner,
+    body.mode-client .admin-only {
+      display: none !important;
+    }
+
+    .admin-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      height: 35px;
+      padding: 0 13px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all var(--transition);
+      white-space: nowrap;
+    }
+    .btn:hover {
+      background: var(--surface-hover);
+      border-color: #464652;
+    }
+    .btn-primary {
+      background: var(--text);
+      border-color: var(--text);
+      color: var(--bg);
+    }
+    .btn-primary:hover {
+      background: #DFDFE5;
+      border-color: #DFDFE5;
+    }
+    .btn-ghost {
+      background: transparent;
+      border-color: transparent;
+      color: var(--text-muted);
+    }
+    .btn-ghost:hover {
+      background: var(--surface-2);
+      color: var(--text);
+    }
+    .btn-danger {
+      color: var(--danger);
+      border-color: var(--danger-border);
+      background: var(--danger-bg);
+    }
+    .btn-danger:hover {
+      border-color: var(--danger);
+      background: #3A1C1F;
+    }
+    .btn-sm {
+      height: 30px;
+      padding: 0 10px;
+      font-size: 12.5px;
+    }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+    }
+    .kpi-label {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      font-weight: 500;
+      margin-bottom: 6px;
+    }
+    .kpi-value {
+      font-size: 25px;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.2;
+    }
+    .kpi-sub {
+      font-size: 12px;
+      color: var(--text-subtle);
+      margin-top: 5px;
+    }
+    .progress-track {
+      height: 6px;
+      background: var(--surface-2);
+      border-radius: 99px;
+      overflow: hidden;
+      margin-top: 10px;
+      border: 1px solid var(--border);
+    }
+    .progress-fill {
+      height: 100%;
+      background: #6EE7B7;
+      border-radius: 99px;
+      transition: width 260ms ease;
+    }
+
+    /* Filter Bar */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .pill-filters {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .filter-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      height: 33px;
+      padding: 0 12px;
+      border-radius: 99px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all var(--transition);
+      white-space: nowrap;
+    }
+    .filter-pill:hover {
+      border-color: #4D4D58;
+      color: var(--text);
+    }
+    .filter-pill.active {
+      background: var(--text);
+      border-color: var(--text);
+      color: var(--bg);
+    }
+    .filter-pill.tone-blue.active { background: var(--cat-info-bg); border-color: var(--cat-info-border); color: var(--cat-info-text); }
+    .filter-pill.tone-amber.active { background: var(--cat-humor-bg); border-color: var(--cat-humor-border); color: var(--cat-humor-text); }
+    .filter-pill.tone-green.active { background: var(--cat-promo-bg); border-color: var(--cat-promo-border); color: var(--cat-promo-text); }
+    .filter-pill.tone-purple.active { background: var(--cat-story-bg); border-color: var(--cat-story-border); color: var(--cat-story-text); }
+    .filter-pill.tone-coral.active { background: #331B18; border-color: #612E28; color: #FF9F8E; }
+    .filter-pill.tone-slate.active { background: var(--surface-2); border-color: #4E4E5C; color: #F5F5F7; }
+
+    .filter-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 1 1 260px;
+      justify-content: flex-end;
+    }
+
+    .search-input, .select-input {
+      height: 35px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      border-radius: var(--radius-sm);
+      padding: 0 11px;
+      font-size: 13px;
+      color: var(--text);
+      outline: none;
+      transition: border-color var(--transition);
+    }
+    .search-input::placeholder {
+      color: var(--text-subtle);
+    }
+    .search-input {
+      width: 100%;
+      max-width: 240px;
+    }
+    .search-input:focus, .select-input:focus {
+      border-color: var(--text);
+    }
+
+    /* Pastel/Tinted Category Pills */
+    .cat-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: 99px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      border: 1px solid transparent;
+    }
+    .cat-tone-blue { background: var(--cat-info-bg); color: var(--cat-info-text); border-color: var(--cat-info-border); }
+    .cat-tone-amber { background: var(--cat-humor-bg); color: var(--cat-humor-text); border-color: var(--cat-humor-border); }
+    .cat-tone-green { background: var(--cat-promo-bg); color: var(--cat-promo-text); border-color: var(--cat-promo-border); }
+    .cat-tone-purple { background: var(--cat-story-bg); color: var(--cat-story-text); border-color: var(--cat-story-border); }
+    .cat-tone-coral { background: #331B18; color: #FF9F8E; border-color: #612E28; }
+    .cat-tone-slate { background: var(--surface-2); color: #D2D2DC; border-color: #3E3E4A; }
+    .cat-generic { background: var(--surface-2); color: var(--text-muted); border-color: var(--border); }
+    .cat-select {
+      height: 27px;
+      border: 1px solid transparent;
+      border-radius: 99px;
+      padding: 0 26px 0 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      outline: none;
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23E4E4E9' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 9px center;
+      letter-spacing: -0.01em;
+    }
+    .cat-select:focus {
+      box-shadow: 0 0 0 2px rgba(255,255,255,0.22);
+    }
+    .cat-manage-row {
+      display: grid;
+      grid-template-columns: 1fr 110px auto;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    /* Status Pills */
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: 99px;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      border: 1px solid transparent;
+    }
+    .status-작성중 { background: var(--st-idea-bg); color: var(--st-idea-text); border-color: var(--st-idea-border); }
+    .status-검토요청 { background: var(--st-ref-bg); color: var(--st-ref-text); border-color: var(--st-ref-border); }
+    .status-기획확정, .status-컨펌완료 { background: var(--st-plan-bg); color: var(--st-plan-text); border-color: var(--st-plan-border); }
+    .status-촬영완료 { background: var(--st-shoot-bg); color: var(--st-shoot-text); border-color: var(--st-shoot-border); }
+    .status-편집완료 { background: var(--st-edit-bg); color: var(--st-edit-text); border-color: var(--st-edit-border); }
+    .status-업로드완료 { background: var(--st-done-bg); color: var(--st-done-text); border-color: var(--st-done-border); }
+
+    .status-select {
+      height: 27px;
+      border: 1px solid var(--border);
+      border-radius: 99px;
+      padding: 0 26px 0 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      outline: none;
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23C4C4CE' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 9px center;
+    }
+    .status-select.status-업로드완료 {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%230A0A0C' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    }
+    .status-select:focus {
+      border-color: var(--text);
+    }
+
+    /* Distinct rectangular segmented status buttons (clearly different from rounded pill 분류) */
+    .status-seg-group {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      border: 1px solid #2A2A34;
+      background: #101014;
+      border-radius: 6px;
+      padding: 2px;
+      gap: 2px;
+    }
+    .status-seg-btn {
+      height: 25px;
+      padding: 0 9px;
+      border-radius: 4px;
+      border: 1px solid transparent;
+      background: #121216;
+      color: #6E6E78;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all var(--transition);
+      letter-spacing: -0.01em;
+    }
+    .status-seg-btn:hover {
+      color: #C4C4CE;
+      background: #1B1B22;
+    }
+    .status-seg-btn.active.st-기획확정,
+    .status-rect-badge.st-기획확정 {
+      background: #22293D;
+      color: #9EB8FF;
+      border-color: #3F5185;
+      font-weight: 700;
+    }
+    .status-seg-btn.active.st-촬영완료,
+    .status-rect-badge.st-촬영완료 {
+      background: #122D32;
+      color: #5EEAD4;
+      border-color: #1E5C66;
+      font-weight: 700;
+    }
+    .status-seg-btn.active.st-편집완료,
+    .status-rect-badge.st-편집완료 {
+      background: #331D27;
+      color: #FDA4AF;
+      border-color: #6E344D;
+      font-weight: 700;
+    }
+    .status-seg-btn.active.st-업로드완료,
+    .status-rect-badge.st-업로드완료 {
+      background: #112E20;
+      color: #6EE7B7;
+      border-color: #1F6343;
+      font-weight: 700;
+    }
+    .status-rect-badge {
+      display: inline-flex;
+      align-items: center;
+      height: 25px;
+      padding: 0 9px;
+      border-radius: 4px;
+      border: 1px solid transparent;
+      font-size: 11.5px;
+      white-space: nowrap;
+      letter-spacing: -0.01em;
+    }
+    .chip-with-x {
+      display: inline-flex;
+      align-items: center;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--link-border);
+      background: var(--link-bg);
+      overflow: hidden;
+    }
+    .chip-with-x .link-chip {
+      border: none;
+      background: transparent;
+      border-radius: 0;
+      height: 28px;
+    }
+    .inline-x-btn {
+      width: 24px;
+      height: 24px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 15px;
+      line-height: 1;
+      cursor: pointer;
+      border-radius: 4px;
+      transition: all var(--transition);
+      padding: 0;
+      flex-shrink: 0;
+    }
+    .inline-x-btn:hover {
+      background: var(--danger-bg);
+      color: var(--danger);
+    }
+    .chip-with-x .inline-x-btn {
+      height: 28px;
+      width: 26px;
+      border-radius: 0;
+      border-left: 1px solid var(--link-border);
+    }
+
+    /* Cards List */
+    .cards-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .reel-card {
+      display: grid;
+      grid-template-columns: 64px minmax(0, 1fr) auto;
+      gap: 18px;
+      align-items: start;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      transition: border-color var(--transition), background var(--transition);
+    }
+    .reel-card:hover {
+      border-color: #464652;
+    }
+    .reel-card.is-completed-closed {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 11px 16px;
+      background: #0E1412;
+      border-color: #1F3D2E;
+      opacity: 0.78;
+      transition: all var(--transition);
+    }
+    .reel-card.is-completed-closed:hover {
+      opacity: 1;
+      border-color: #2B5E44;
+    }
+    .closed-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1 1 auto;
+      flex-wrap: wrap;
+    }
+    .closed-order {
+      font-size: 15px;
+      font-weight: 700;
+      color: #6EE7B7;
+      font-variant-numeric: tabular-nums;
+      min-width: 24px;
+    }
+    .closed-title {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: #9EB5AA;
+      text-decoration: line-through;
+      text-decoration-color: rgba(110, 231, 183, 0.45);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      max-width: 440px;
+      cursor: pointer;
+    }
+    .closed-right {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-shrink: 0;
+    }
+    .queued-file-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 9px;
+      border-radius: 6px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+      margin-top: 6px;
+    }
+
+    .reel-card-order {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding-top: 2px;
+      border-right: 1px solid var(--border);
+      padding-right: 14px;
+      min-height: 54px;
+    }
+    .order-num {
+      font-size: 25px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+      line-height: 1;
+    }
+    .order-label {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--text-subtle);
+      margin-top: 5px;
+      letter-spacing: 0.04em;
+    }
+
+    .reel-card-body {
+      min-width: 0;
+    }
+
+    .card-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 9px;
+    }
+
+    .feedback-dot {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #FFD166;
+      background: #332610;
+      border: 1px solid #59431A;
+      padding: 2px 9px;
+      border-radius: 99px;
+    }
+
+    .file-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #D8A8FF;
+      background: #2A1833;
+      border: 1px solid #4E2B61;
+      padding: 3px 10px;
+      border-radius: var(--radius-sm);
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .card-ref-section {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+      margin-top: 8px;
+      margin-bottom: 20px;
+    }
+    .card-title {
+      font-size: 17.5px;
+      font-weight: 700;
+      color: var(--text);
+      margin: 0;
+      letter-spacing: 0.01em;
+      line-height: 1.45;
+      cursor: pointer;
+    }
+    .ref-url-section {
+      padding-bottom: 20px;
+      margin-bottom: 22px;
+      border-bottom: 1px solid var(--border);
+    }
+    .ref-url-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .ref-url-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 7px;
+    }
+    .ref-url-row:last-child {
+      margin-bottom: 0;
+    }
+    .ref-url-del {
+      width: 34px;
+      height: 36px;
+      flex-shrink: 0;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+      color: var(--text-muted);
+      font-size: 18px;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all var(--transition);
+    }
+    .ref-url-del:hover {
+      border-color: var(--danger);
+      color: var(--danger);
+      background: var(--danger-bg);
+    }
+    .card-title:hover {
+      color: var(--link-text);
+    }
+    .card-title.is-empty {
+      font-weight: 500;
+      color: var(--text-subtle);
+    }
+
+    .card-memo {
+      margin: 6px 0 0;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+    .card-memo strong {
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .card-detail-snippet {
+      margin-top: 10px;
+      padding: 10px 13px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-left: 2.5px solid #4F4F5C;
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      font-size: 13.5px;
+      color: var(--text-muted);
+      white-space: pre-line;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .card-links-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .link-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      height: 30px;
+      padding: 0 11px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--link-border);
+      background: var(--link-bg);
+      color: var(--link-text);
+      font-size: 12.5px;
+      font-weight: 600;
+      transition: all var(--transition);
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .link-chip:hover {
+      background: var(--link-hover-bg);
+      border-color: var(--link-text);
+    }
+
+    .missing-chip {
+      display: inline-flex;
+      align-items: center;
+      height: 28px;
+      padding: 0 10px;
+      border-radius: var(--radius-sm);
+      border: 1px dashed #3A3A44;
+      background: transparent;
+      color: var(--text-subtle);
+      font-size: 11.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+    .missing-chip:hover {
+      border-color: var(--text-muted);
+      color: var(--text);
+    }
+
+    .card-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+      min-width: 82px;
+    }
+
+    /* Proposal Grid */
+    .proposal-hub-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 18px;
+    }
+    .prop-month-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 18px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: border-color var(--transition);
+    }
+    .prop-month-card:hover {
+      border-color: #464652;
+    }
+    .prop-month-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .prop-month-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+      margin: 0;
+      letter-spacing: -0.015em;
+    }
+    .prop-month-badge {
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 2px 9px;
+      border-radius: 99px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text-subtle);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .prop-month-badge.has-files {
+      background: #112E20;
+      color: #6EE7B7;
+      border-color: #1F6343;
+    }
+    .prop-drop-compact {
+      border: 1.5px dashed #3E3E4C;
+      background: #101014;
+      border-radius: var(--radius-sm);
+      padding: 13px 12px;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color var(--transition), background var(--transition);
+    }
+    .prop-drop-compact:hover, .prop-drop-compact.dragover {
+      border-color: var(--link-text);
+      background: #141B24;
+    }
+    .prop-drop-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      margin: 0 0 2px;
+    }
+    .prop-drop-sub {
+      font-size: 11px;
+      color: var(--text-subtle);
+      margin: 0;
+    }
+    .prop-files-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .prop-date-tag {
+      font-size: 11px;
+      color: var(--text-subtle);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .prop-empty-client {
+      font-size: 12.5px;
+      color: var(--text-subtle);
+      padding: 8px 0;
+      font-style: italic;
+    }
+    @media (max-width: 760px) {
+      .proposal-hub-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .proposal-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .proposal-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 19px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      transition: border-color var(--transition);
+    }
+    .proposal-card:hover {
+      border-color: #464652;
+    }
+    .proposal-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text);
+      margin: 6px 0;
+      line-height: 1.35;
+      cursor: pointer;
+    }
+    .proposal-title:hover {
+      color: var(--link-text);
+    }
+    .proposal-summary {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      white-space: pre-line;
+      margin: 0;
+    }
+    .proposal-feedback {
+      margin-top: 10px;
+      padding: 8px 11px;
+      border-radius: var(--radius-sm);
+      background: #221D11;
+      border: 1px solid #4A3A19;
+      font-size: 12.5px;
+      color: #FFD166;
+    }
+    .proposal-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* 2027 Calendar Styles */
+    .cal-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .cal-month-pills {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+    }
+    .cal-pill {
+      height: 31px;
+      padding: 0 11px;
+      border-radius: 99px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all var(--transition);
+      white-space: nowrap;
+    }
+    .cal-pill:hover {
+      border-color: #4F4F5A;
+      color: var(--text);
+    }
+    .cal-pill.active {
+      background: var(--text);
+      border-color: var(--text);
+      color: var(--bg);
+    }
+
+    .cal-legend {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-top: 14px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .legend-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 99px;
+      display: inline-block;
+    }
+
+    .cal-year-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 16px;
+    }
+    .cal-year-grid.single-month {
+      grid-template-columns: 1fr;
+    }
+
+    .cal-month-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px 15px 14px;
+    }
+    .cal-month-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 11px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    .cal-month-title {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--text);
+      margin: 0;
+      cursor: pointer;
+    }
+    .cal-month-title:hover {
+      color: var(--link-text);
+    }
+    .cal-month-evcount {
+      font-size: 11.5px;
+      color: var(--text-subtle);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .cal-weekdays, .cal-days {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 3px;
+    }
+    .cal-weekday {
+      text-align: center;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-subtle);
+      padding: 3px 0 6px;
+    }
+    .cal-weekday.sun { color: #FF8E8E; }
+    .cal-weekday.sat { color: #7CC0FF; }
+
+    .cal-day {
+      min-height: 44px;
+      border-radius: 7px;
+      padding: 4px 3px;
+      border: 1px solid transparent;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 3px;
+      cursor: pointer;
+      transition: all var(--transition);
+      text-align: center;
+      overflow: hidden;
+    }
+    .cal-day.empty {
+      background: transparent;
+      cursor: default;
+      pointer-events: none;
+    }
+    .cal-day:not(.empty):hover {
+      border-color: #555564;
+      background: var(--surface-2);
+    }
+    .cal-day.has-event {
+      background: #1B1B22;
+      border-color: #343440;
+    }
+    .cal-day-num {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.2;
+      font-variant-numeric: tabular-nums;
+    }
+    .cal-day.sun .cal-day-num { color: #FF9E9E; }
+    .cal-day.sat .cal-day-num { color: #8AC8FF; }
+
+    .cal-dots {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 2px;
+      max-width: 100%;
+    }
+    .cal-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 99px;
+      display: inline-block;
+    }
+
+    /* Single-month large calendar view */
+    .cal-year-grid.single-month .cal-day {
+      min-height: 92px;
+      align-items: stretch;
+      text-align: left;
+      padding: 7px 8px;
+    }
+    .cal-year-grid.single-month .cal-day-num {
+      font-size: 13px;
+      margin-bottom: 2px;
+    }
+    .cal-ev-pills {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      width: 100%;
+    }
+    .cal-ev-mini {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 5px;
+      border-radius: 4px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      background: var(--surface-2);
+      color: var(--text);
+      border-left: 2.5px solid var(--ev-memo);
+    }
+
+    /* Event type colors */
+    .ev-dot-기획안전달 { background: var(--ev-plan); }
+    .ev-dot-촬영 { background: var(--ev-shoot); }
+    .ev-dot-편집 { background: var(--ev-edit); }
+    .ev-dot-업로드 { background: var(--ev-upload); }
+    .ev-dot-미팅 { background: var(--ev-meeting); }
+    .ev-dot-메모 { background: var(--ev-memo); }
+
+    .ev-border-기획안전달 { border-left-color: var(--ev-plan); color: #A6D4FF; background: #132334; }
+    .ev-border-촬영 { border-left-color: var(--ev-shoot); color: #FFE194; background: #2D230F; }
+    .ev-border-편집 { border-left-color: var(--ev-edit); color: #E4C4FF; background: #25172E; }
+    .ev-border-업로드 { border-left-color: var(--ev-upload); color: #9CF2CC; background: #12281E; }
+    .ev-border-미팅 { border-left-color: var(--ev-meeting); color: #FFC0A6; background: #2D1D17; }
+    .ev-border-메모 { border-left-color: var(--ev-memo); color: #D4D4DE; background: #23232B; }
+
+    .cal-event-list-item {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 13px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--ev-memo);
+      border-radius: var(--radius-sm);
+      margin-bottom: 8px;
+    }
+
+    /* Proposal File Dropzone & Uploaded Card */
+    .upload-dropzone {
+      border: 1.5px dashed #3E3E4C;
+      background: #101014;
+      border-radius: var(--radius-sm);
+      padding: 16px 14px;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color var(--transition), background var(--transition);
+    }
+    .upload-dropzone:hover, .upload-dropzone.dragover {
+      border-color: var(--link-text);
+      background: #141B24;
+    }
+    .upload-dropzone-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text);
+      margin: 0 0 3px;
+    }
+    .upload-dropzone-sub {
+      font-size: 11.5px;
+      color: var(--text-subtle);
+      margin: 0;
+    }
+    .uploaded-file-card {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 11px;
+      border-radius: var(--radius-sm);
+      background: #131820;
+      border: 1px solid #283A50;
+      margin-top: 8px;
+    }
+    .uploaded-file-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      flex: 1 1 180px;
+    }
+    .file-type-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      background: #1D314A;
+      color: #8CC8FF;
+      border: 1px solid #2F5078;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .file-type-badge.type-img { background: #2A1D36; color: #D8A8FF; border-color: #4D3068; }
+    .file-type-badge.type-ppt { background: #362218; color: #FFB088; border-color: #633D28; }
+    .file-type-badge.type-doc { background: #142D24; color: #6EE7B7; border-color: #225441; }
+    .file-type-badge.type-link { background: #152638; color: #7CC0FF; border-color: #284C70; }
+    .uploaded-file-name {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .uploaded-file-size {
+      font-size: 11.5px;
+      color: var(--text-subtle);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .uploaded-file-actions {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+    .dialog.wide {
+      max-width: 920px;
+      width: 96vw;
+      height: 86vh;
+    }
+    .preview-frame {
+      width: 100%;
+      height: 100%;
+      min-height: 520px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: #FFFFFF;
+    }
+    .preview-img {
+      max-width: 100%;
+      max-height: 68vh;
+      display: block;
+      margin: 0 auto;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+    }
+
+    /* Empty State */
+    .empty-state {
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      padding: 48px 24px;
+      text-align: center;
+      margin-top: 18px;
+      color: var(--text-muted);
+    }
+    .empty-state p {
+      margin: 0 0 12px;
+    }
+
+    /* Slide-over & Dialog */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(2px);
+      z-index: 100;
+      display: none;
+      justify-content: flex-end;
+    }
+    .modal-backdrop.open {
+      display: flex;
+    }
+    .modal-backdrop.center {
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .drawer {
+      width: 100%;
+      max-width: 540px;
+      height: 100%;
+      background: var(--surface);
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      border-left: 1px solid var(--border);
+    }
+
+    .dialog {
+      width: 100%;
+      max-width: 470px;
+      background: var(--surface);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-md);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .modal-header {
+      padding: 18px 22px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: #121216;
+    }
+    .modal-title {
+      font-size: 17px;
+      font-weight: 700;
+      margin: 0;
+      color: var(--text);
+    }
+    .modal-close {
+      border: none;
+      background: transparent;
+      width: 32px;
+      height: 32px;
+      border-radius: 6px;
+      font-size: 20px;
+      color: var(--text-muted);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-close:hover {
+      background: var(--surface-2);
+      color: var(--text);
+    }
+
+    .modal-body {
+      padding: 20px 22px;
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    .modal-footer {
+      padding: 14px 22px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #121216;
+    }
+
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .form-grid-3 {
+      display: grid;
+      grid-template-columns: 92px 1fr 1fr;
+      gap: 10px;
+    }
+
+    .form-field {
+      margin-bottom: 14px;
+    }
+    .form-label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 5px;
+    }
+    .form-hint {
+      font-size: 11.5px;
+      color: var(--text-subtle);
+      margin-top: 4px;
+    }
+    .form-input, .form-select, .form-textarea {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--bg);
+      padding: 9px 11px;
+      font-size: 13.5px;
+      color: var(--text);
+      outline: none;
+      transition: border-color var(--transition);
+    }
+    .form-input::placeholder, .form-textarea::placeholder {
+      color: var(--text-subtle);
+    }
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
+      border-color: var(--text);
+    }
+    .form-textarea {
+      min-height: 76px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+    .form-textarea.tall {
+      min-height: 110px;
+    }
+
+    /* Read-only Detail */
+    .readonly-section {
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .readonly-section:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+    }
+    .readonly-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-subtle);
+      margin-bottom: 5px;
+    }
+    .readonly-value {
+      font-size: 14.5px;
+      color: var(--text);
+      white-space: pre-line;
+      margin: 0;
+    }
+    .readonly-empty {
+      color: var(--text-subtle);
+      font-style: italic;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: var(--text);
+      color: var(--bg);
+      padding: 10px 18px;
+      border-radius: 99px;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: var(--shadow-md);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 200ms ease, transform 200ms ease;
+      z-index: 200;
+      max-width: calc(100vw - 32px);
+      text-align: center;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .footer-note {
+      margin-top: 34px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--text-subtle);
+    }
+
+    @media (max-width: 960px) {
+      .cal-year-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 760px) {
+      .kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .proposal-grid {
+        grid-template-columns: 1fr;
+      }
+      .cal-year-grid {
+        grid-template-columns: 1fr;
+      }
+      .reel-card {
+        grid-template-columns: 1fr;
+        gap: 12px;
+        padding: 16px;
+      }
+      .reel-card-order {
+        flex-direction: row;
+        justify-content: flex-start;
+        gap: 8px;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+        padding-right: 0;
+        padding-bottom: 8px;
+        min-height: 0;
+      }
+      .card-actions {
+        flex-direction: row;
+        align-items: center;
+        justify-content: flex-end;
+        padding-top: 8px;
+        border-top: 1px solid var(--border);
+      }
+      .form-grid-3 {
+        grid-template-columns: 1fr 1fr;
+      }
+      .form-grid-3 > .form-field:first-child {
+        grid-column: span 2;
+      }
+      .filter-controls {
+        width: 100%;
+        justify-content: flex-start;
+      }
+      .search-input {
+        max-width: none;
+        flex: 1;
+      }
+      .tab-btn.tab-divider {
+        margin-left: 0;
+        padding-left: 14px;
+        border-left: none;
+      }
+      .cal-year-grid.single-month .cal-day {
+        min-height: 68px;
+        padding: 5px 4px;
+      }
+      .cal-ev-mini {
+        font-size: 9.5px;
+        padding: 1px 3px;
+      }
+    }
+  </style>
+</head>
+<body class="mode-client read-only">
+  <script id="site-data" type="application/json">null</script>
+  <div class="container">
+    <header class="site-header">
+      <div>
+        <h1 class="brand-title">정직한 폰가게</h1>
+      </div>
+      <div class="header-actions">
+        <a
+          class="sheet-link-btn"
+          href="https://docs.google.com/spreadsheets/d/1n9WhaenGnI3tHjPPkSqmk9vDKrOVCTBDasB40-kzffU/edit"
+          target="_blank"
+          rel="noopener noreferrer"
+        >구글 시트 열기 ↗</a>
+        <div class="mode-toggle" role="tablist" aria-label="보기 모드 전환">
+          <button type="button" class="mode-btn active" id="modeAdminBtn" data-mode="admin">편집</button>
+          <button type="button" class="mode-btn" id="modeClientBtn" data-mode="client">보기</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="client-banner">
+      <span><strong>보기 모드</strong> — 편집 버튼이 숨겨진 깔끔한 열람 화면입니다. 각 카드나 달력 날짜를 눌러 상세 내용을 확인할 수 있습니다.</span>
+    </div>
+
+    <nav class="primary-nav" id="primaryNav" aria-label="주요 메뉴"></nav>
+
+    <nav class="tabs-bar" id="monthsBar" aria-label="월별 탭">
+      <div class="tabs-list" id="tabsList"></div>
+      <div class="tabs-right admin-only">
+        <button type="button" class="tab-add-btn" id="addMonthBtn">+ 월 추가</button>
+        <button type="button" class="tab-add-btn" id="deleteMonthBtn" style="display:none; color:var(--danger); border-color:var(--danger-border);">현재 월 삭제</button>
+      </div>
+    </nav>
+
+    <div class="admin-toolbar admin-only" id="adminToolbar">
+      <div class="admin-group">
+        <button type="button" class="btn btn-primary" id="addItemBtn">+ 항목 추가</button>
+        <button type="button" class="btn" id="manageCatsBtn">분류 관리</button>
+      </div>
+      <div class="admin-group">
+        <button type="button" class="btn btn-primary" id="exportSiteBtn">웹사이트 파일 저장</button>
+        <button type="button" class="btn" id="exportJsonBtn">백업 저장</button>
+        <button type="button" class="btn" id="importJsonBtn">불러오기</button>
+        <input type="file" id="importFileInput" accept=".json,application/json" style="display:none" />
+      </div>
+    </div>
+
+    <main id="mainContent"></main>
+
+    <footer class="footer-note">
+      <span class="admin-only">수정 내용은 이 브라우저에 저장됩니다. 웹사이트에 반영하려면 [웹사이트 파일 저장]으로 받은 index.html을 다시 올려 주세요.</span>
+      <span id="lastSavedLabel"></span>
+    </footer>
+  </div>
+
+  <!-- Slide-over Modal (Edit / Detail) -->
+  <div class="modal-backdrop" id="drawerBackdrop" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+    <div class="drawer">
+      <div class="modal-header">
+        <h2 class="modal-title" id="drawerTitle">항목 편집</h2>
+        <button type="button" class="modal-close" id="drawerCloseBtn" aria-label="닫기">&times;</button>
+      </div>
+      <div class="modal-body" id="drawerBody"></div>
+      <div class="modal-footer" id="drawerFooter"></div>
+    </div>
+  </div>
+
+  <!-- Center Dialog (Add Month / Calendar Day / Confirm) -->
+  <div class="modal-backdrop center" id="dialogBackdrop" role="dialog" aria-modal="true" aria-labelledby="dialogTitle">
+    <div class="dialog">
+      <div class="modal-header">
+        <h2 class="modal-title" id="dialogTitle">안내</h2>
+        <button type="button" class="modal-close" id="dialogCloseBtn" aria-label="닫기">&times;</button>
+      </div>
+      <div class="modal-body" id="dialogBody"></div>
+      <div class="modal-footer" id="dialogFooter"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      // 이 파일을 내 컴퓨터에서 직접 열면 편집 모드, 웹사이트로 열면 보기 전용입니다.
+      const PAGE_SOURCE = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+      const CAN_EDIT = location.protocol === 'file:';
+      const SITE = JSON.parse(document.getElementById('site-data').textContent) || { data: null, files: {} };
+      const STORAGE_KEY = 'honest_phone_reels_board_v7_hub';
+      const IDB_NAME = 'honest_phone_proposal_files';
+      const IDB_STORE = 'files';
+      const memoryFileFallback = new Map();
+
+      function openProposalDB() {
+        return new Promise((resolve, reject) => {
+          if (typeof indexedDB === 'undefined') {
+            reject(new Error('IndexedDB unavailable'));
+            return;
+          }
+          try {
+            const req = indexedDB.open(IDB_NAME, 1);
+            req.onupgradeneeded = () => {
+              const db = req.result;
+              if (!db.objectStoreNames.contains(IDB_STORE)) {
+                db.createObjectStore(IDB_STORE);
+              }
+            };
+            req.onsuccess = () => resolve(req.result);
+            req.onerror = () => reject(req.error || new Error('IndexedDB open error'));
+          } catch (err) {
+            reject(err);
+          }
+        });
+      }
+
+      async function idbSaveFile(fileId, fileObj) {
+        memoryFileFallback.set(fileId, fileObj);
+        try {
+          const db = await openProposalDB();
+          await new Promise((resolve, reject) => {
+            const tx = db.transaction(IDB_STORE, 'readwrite');
+            tx.objectStore(IDB_STORE).put(fileObj, fileId);
+            tx.oncomplete = () => resolve();
+            tx.onerror = () => reject(tx.error);
+          });
+          db.close();
+          return true;
+        } catch (err) {
+          console.warn('IndexedDB save fallback:', err);
+          return false;
+        }
+      }
+
+      async function idbGetFile(fileId) {
+        if (!fileId) return null;
+        try {
+          const db = await openProposalDB();
+          const result = await new Promise((resolve, reject) => {
+            const tx = db.transaction(IDB_STORE, 'readonly');
+            const req = tx.objectStore(IDB_STORE).get(fileId);
+            req.onsuccess = () => resolve(req.result || null);
+            req.onerror = () => reject(req.error);
+          });
+          db.close();
+          if (result) return result;
+        } catch (err) {
+          console.warn('IndexedDB read fallback:', err);
+        }
+        if (memoryFileFallback.has(fileId)) return memoryFileFallback.get(fileId);
+        const embedded = Object.prototype.hasOwnProperty.call(SITE.files, fileId) ? SITE.files[fileId] : null;
+        if (!embedded) return null;
+        const bytes = Uint8Array.from(atob(embedded.base64), (c) => c.charCodeAt(0));
+        return new Blob([bytes], { type: embedded.type });
+      }
+
+      async function idbDeleteFile(fileId) {
+        if (!fileId) return;
+        memoryFileFallback.delete(fileId);
+        try {
+          const db = await openProposalDB();
+          await new Promise((resolve, reject) => {
+            const tx = db.transaction(IDB_STORE, 'readwrite');
+            tx.objectStore(IDB_STORE).delete(fileId);
+            tx.oncomplete = () => resolve();
+            tx.onerror = () => reject(tx.error);
+          });
+          db.close();
+        } catch (err) {
+          console.warn('IndexedDB delete fallback:', err);
+        }
+      }
+
+      function getFileBadgeInfo(fileName, mimeType) {
+        const ext = (String(fileName || '').split('.').pop() || '').toLowerCase();
+        const m = String(mimeType || '').toLowerCase();
+        if (ext === 'pdf' || m.includes('pdf')) return { label: 'PDF', cls: '' };
+        if (['png', 'jpg', 'jpeg', 'webp', 'gif'].includes(ext) || m.startsWith('image/')) return { label: 'IMG', cls: 'type-img' };
+        if (['ppt', 'pptx'].includes(ext) || m.includes('presentation')) return { label: 'PPT', cls: 'type-ppt' };
+        if (['doc', 'docx'].includes(ext) || m.includes('word')) return { label: 'DOC', cls: 'type-doc' };
+        return { label: (ext ? ext.toUpperCase().slice(0, 4) : 'FILE'), cls: '' };
+      }
+
+      async function previewProposalFile(fileId, fileName, mimeType) {
+        const blob = await idbGetFile(fileId);
+        if (!blob) {
+          showToast('파일 원본을 찾을 수 없습니다.');
+          return;
+        }
+        const objUrl = URL.createObjectURL(blob);
+        const badge = getFileBadgeInfo(fileName, mimeType || blob.type);
+        const dialogEl = document.querySelector('#dialogBackdrop .dialog');
+        if (dialogEl) dialogEl.classList.add('wide');
+
+        let contentHtml = '';
+        if (badge.label === 'PDF') {
+          contentHtml = `<iframe class="preview-frame" src="${objUrl}" title="${escapeHtml(fileName)}"></iframe>`;
+        } else if (badge.label === 'IMG') {
+          contentHtml = `<img class="preview-img" src="${objUrl}" alt="${escapeHtml(fileName)}" />`;
+        } else {
+          contentHtml = `<div class="empty-state" style="margin-top:0;">
+            <p style="font-size:15px;color:var(--text);font-weight:600;">${escapeHtml(fileName)}</p>
+            <p>이 파일 형식(${escapeHtml(badge.label)})은 브라우저 인라인 미리보기를 지원하지 않습니다. 아래 버튼으로 다운로드해 열어주세요.</p>
+          </div>`;
+        }
+
+        const footer = `
+          <div style="display:flex;gap:8px;align-items:center;">
+            <a class="btn btn-sm" href="${objUrl}" target="_blank" rel="noopener noreferrer">새 탭에서 열기 ↗</a>
+            <a class="btn btn-sm btn-primary" href="${objUrl}" download="${escapeHtml(fileName)}">다운로드</a>
+          </div>
+          <button type="button" class="btn btn-sm" id="previewCloseBtn">닫기</button>
+        `;
+        openDialog(`기획안 미리보기 · ${fileName}`, contentHtml, footer);
+        document.getElementById('previewCloseBtn').addEventListener('click', closeDialog);
+      }
+
+      async function downloadProposalFile(fileId, fileName) {
+        const blob = await idbGetFile(fileId);
+        if (!blob) {
+          showToast('파일 원본을 찾을 수 없습니다.');
+          return;
+        }
+        const objUrl = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = objUrl;
+        a.download = fileName || '기획안';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(objUrl), 2500);
+      }
+      const SHEET_URL = 'https://docs.google.com/spreadsheets/d/1n9WhaenGnI3tHjPPkSqmk9vDKrOVCTBDasB40-kzffU/edit';
+      const TONE_OPTIONS = [
+        { key: 'blue', label: '블루' },
+        { key: 'amber', label: '옐로우' },
+        { key: 'green', label: '그린' },
+        { key: 'purple', label: '퍼플' },
+        { key: 'coral', label: '코랄' },
+        { key: 'slate', label: '그레이' }
+      ];
+      function getDefaultCategories() {
+        return [
+          { id: 'cat_info', name: '정보형', tone: 'blue' },
+          { id: 'cat_humor', name: '유머', tone: 'amber' },
+          { id: 'cat_promo', name: '가게홍보형', tone: 'green' },
+          { id: 'cat_story', name: '스토리형', tone: 'purple' }
+        ];
+      }
+      function getCategories() {
+        if (!Array.isArray(state.data.categories) || state.data.categories.length === 0) {
+          state.data.categories = getDefaultCategories();
+        }
+        return state.data.categories;
+      }
+      function getCatNames() {
+        return getCategories().map((c) => c.name);
+      }
+      function getCatTone(name) {
+        const found = getCategories().find((c) => c.name === name);
+        return found ? found.tone : 'slate';
+      }
+      const STATUSES = ['기획 확정', '촬영 완료', '편집 완료', '업로드 완료'];
+      const DONE_SET = new Set(['편집 완료', '업로드 완료']);
+
+
+      const EVENT_TYPES = ['기획안 전달', '촬영', '편집', '업로드', '미팅', '메모'];
+      const EVENT_COLORS = {
+        '기획안 전달': '#7CC0FF',
+        '촬영': '#FFD166',
+        '편집': '#D8A8FF',
+        '업로드': '#6EE7B7',
+        '미팅': '#FF9F7A',
+        '메모': '#B4B4C0'
+      };
+
+
+
+      function makeId(prefix) {
+        return prefix + '_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 7);
+      }
+
+      function createStarterItems(prefix) {
+        const cats = getDefaultCategories();
+        const seq = [0, 1, 2, 3, 0, 1, 2, 3];
+        return seq.map((ci, idx) => ({
+          id: `${prefix}_${idx + 1}`,
+          order: idx + 1,
+          category: cats[ci].name,
+          status: '기획 확정',
+          title: '',
+          videoUrl: '',
+          referenceUrls: [],
+          feedback: '',
+        }));
+      }
+
+      function buildDateRangeEvents(startDay, endDay, monthStr, type, title, memo, prefix) {
+        const list = [];
+        for (let d = startDay; d <= endDay; d++) {
+          const ds = `2027-${monthStr}-${String(d).padStart(2, '0')}`;
+          list.push({
+            id: `${prefix}_${d}`,
+            date: ds,
+            type,
+            title,
+            memo
+          });
+        }
+        return list;
+      }
+
+      function getDefaultMonthlyProposals() {
+        return Array.from({ length: 12 }, (_, idx) => ({
+          month: idx + 1,
+          files: []
+        }));
+      }
+
+      function todayLabel() {
+        const d = new Date();
+        const pad = (n) => String(n).padStart(2, '0');
+        return `${d.getFullYear()}.${pad(d.getMonth() + 1)}.${pad(d.getDate())}`;
+      }
+
+      function getInitialData() {
+        return {
+          updatedAt: null,
+          categories: getDefaultCategories(),
+          months: [
+            {
+              id: 'm_1',
+              name: '1월',
+              isDefault: true,
+              items: [
+                { id: 'm1_1', order: 1, category: '유머', status: '기획 확정', title: '', videoUrl: '', referenceUrls: [], feedback: '' },
+                { id: 'm1_2', order: 2, category: '정보형', status: '기획 확정', title: '', videoUrl: '', referenceUrls: [], feedback: '' },
+                { id: 'm1_3', order: 3, category: '스토리형', status: '기획 확정', title: '', videoUrl: '', referenceUrls: [], feedback: '' },
+                { id: 'm1_4', order: 4, category: '가게홍보형', status: '기획 확정', title: '', videoUrl: '', referenceUrls: [], feedback: '' },
+                { id: 'm1_5', order: 5, category: '정보형', status: '기획 확정', title: '', videoUrl: '', referenceUrls: [], feedback: '' },
+                { id: 'm1_6', order: 6, category: '유머', status: '기획 확정', title: '', videoUrl: '', referenceUrls: [], feedback: '' },
+                { id: 'm1_7', order: 7, category: '스토리형', status: '기획 확정', title: '', videoUrl: '', referenceUrls: [], feedback: '' },
+                { id: 'm1_8', order: 8, category: '가게홍보형', status: '기획 확정', title: '', videoUrl: '', referenceUrls: [], feedback: '' }
+              ]
+            },
+            {
+              id: 'm_2',
+              name: '2월',
+              isDefault: true,
+              items: [
+                { id: 'm2_1', order: 1, category: '정보형', status: '기획 확정', title: '', videoUrl: '', referenceUrls: [], feedback: '' },
+                { id: 'm2_2', order: 2, category: '유머', status: '기획 확정', title: '', videoUrl: '', referenceUrls: [], feedback: '' },
+                { id: 'm2_3', order: 3, category: '가게홍보형', status: '기획 확정', title: '', videoUrl: '', referenceUrls: [], feedback: '' },
+                { id: 'm2_4', order: 4, category: '스토리형', status: '기획 확정', title: '', videoUrl: '', referenceUrls: [], feedback: '' },
+                { id: 'm2_5', order: 5, category: '유머', status: '기획 확정', title: '', videoUrl: '', referenceUrls: [], feedback: '' },
+                { id: 'm2_6', order: 6, category: '정보형', status: '기획 확정', title: '', videoUrl: '', referenceUrls: [], feedback: '' },
+                { id: 'm2_7', order: 7, category: '스토리형', status: '기획 확정', title: '', videoUrl: '', referenceUrls: [], feedback: '' },
+                { id: 'm2_8', order: 8, category: '가게홍보형', status: '기획 확정', title: '', videoUrl: '', referenceUrls: [], feedback: '' }
+              ]
+            },
+            { id: 'm_3', name: '3월', isDefault: true, items: createStarterItems('m3') },
+            { id: 'm_4', name: '4월', isDefault: true, items: createStarterItems('m4') },
+            { id: 'm_5', name: '5월', isDefault: true, items: createStarterItems('m5') },
+            { id: 'm_6', name: '6월', isDefault: true, items: createStarterItems('m6') },
+            { id: 'm_7', name: '7월', isDefault: true, items: createStarterItems('m7') },
+            { id: 'm_8', name: '8월', isDefault: true, items: createStarterItems('m8') },
+            { id: 'm_9', name: '9월', isDefault: true, items: createStarterItems('m9') },
+            { id: 'm_10', name: '10월', isDefault: true, items: createStarterItems('m10') },
+            { id: 'm_11', name: '11월', isDefault: true, items: createStarterItems('m11') },
+            { id: 'm_12', name: '12월', isDefault: true, items: createStarterItems('m12') }
+          ],
+          monthlyProposals: getDefaultMonthlyProposals(),
+          calendarEvents: [
+            ...buildDateRangeEvents(4, 8, '01', '기획안 전달', '1월 기획·컨펌', '1월 업로드 8편 기획안 검토 및 컨펌', 'ev_jan_p'),
+            ...buildDateRangeEvents(11, 13, '01', '촬영', '1월 촬영 예정 (협의)', '매장 현장 촬영 일정 협의', 'ev_jan_s'),
+            ...buildDateRangeEvents(8, 12, '02', '기획안 전달', '2월 기획·컨펌', '2월 업로드 8편 기획안 검토 및 컨펌', 'ev_feb_p'),
+            ...buildDateRangeEvents(15, 19, '02', '촬영', '2월 촬영 협의', '2월 매장 촬영 일정 협의', 'ev_feb_s')
+          ]
+        };
+      }
+
+      function loadState() {
+        const published = SITE.data ? migrateData(JSON.parse(JSON.stringify(SITE.data))) : null;
+        if (!CAN_EDIT) return published || getInitialData();
+        const local = loadLocalState();
+        if (published && (!local || String(published.updatedAt || '') > String(local.updatedAt || ''))) return published;
+        return local || getInitialData();
+      }
+
+      function loadLocalState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && Array.isArray(parsed.months) && Array.isArray(parsed.calendarEvents)) {
+              if (!Array.isArray(parsed.categories) || parsed.categories.length === 0) {
+                parsed.categories = getDefaultCategories();
+              }
+              if (!Array.isArray(parsed.monthlyProposals) || parsed.monthlyProposals.length !== 12) {
+                parsed.monthlyProposals = getDefaultMonthlyProposals();
+              }
+              return migrateData(parsed);
+            }
+          }
+        } catch (err) {
+          console.warn('localStorage load failed:', err);
+        }
+        return null;
+      }
+
+      function saveState() {
+        if (!CAN_EDIT) return;
+        state.data.updatedAt = new Date().toISOString();
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state.data));
+        } catch (err) {
+          console.warn('localStorage save failed:', err);
+        }
+        updateSavedLabel();
+      }
+
+      function updateSavedLabel() {
+        const el = document.getElementById('lastSavedLabel');
+        if (!el) return;
+        if (!state.data.updatedAt) {
+          el.textContent = '초기 데이터 로드됨';
+          return;
+        }
+        const d = new Date(state.data.updatedAt);
+        const pad = (n) => String(n).padStart(2, '0');
+        el.textContent = `마지막 저장: ${d.getFullYear()}.${pad(d.getMonth() + 1)}.${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+      }
+
+      const state = {
+        data: loadState(),
+        mode: CAN_EDIT ? 'admin' : 'client',
+        activeTab: 'm_1', // month id | 'proposals' | 'calendar'
+        lastMonthId: 'm_1',
+        categoryFilter: '전체',
+        statusFilter: '전체',
+        searchQuery: '',
+        calendarMonth: 'all', // 'all' or 0..11
+        proposalFilter: 'all', // 'all' | 'uploaded'
+        expandedCompleted: new Set()
+      };
+
+      if (
+        state.activeTab !== 'proposals' &&
+        state.activeTab !== 'calendar' &&
+        !state.data.months.some((m) => m.id === state.activeTab)
+      ) {
+        state.activeTab = state.data.months[0] ? state.data.months[0].id : 'proposals';
+      }
+
+      // Utilities
+      function escapeHtml(str) {
+        if (str === null || str === undefined) return '';
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function safeUrl(url) {
+        if (!url) return '';
+        const trimmed = String(url).trim();
+        if (!trimmed) return '';
+        if (/^https?:\/\//i.test(trimmed)) return trimmed;
+        if (/^[a-z0-9.-]+\.[a-z]{2,}(\/|$)/i.test(trimmed)) return 'https://' + trimmed;
+        return '';
+      }
+
+      function formatBytes(bytes) {
+        if (!bytes) return '';
+        if (bytes < 1024) return bytes + 'B';
+        if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + 'KB';
+        return (bytes / (1024 * 1024)).toFixed(1) + 'MB';
+      }
+
+      function getItemRefUrls(item) {
+        if (!item) return [];
+        if (Array.isArray(item.referenceUrls)) {
+          return item.referenceUrls.map((u) => String(u || '').trim()).filter(Boolean);
+        }
+        if (item.referenceUrl && String(item.referenceUrl).trim()) {
+          return [String(item.referenceUrl).trim()];
+        }
+        return [];
+      }
+
+      function migrateData(data) {
+        if (!data || !Array.isArray(data.months)) return data;
+        data.months.forEach((m) => {
+          if (!Array.isArray(m.items)) m.items = [];
+          m.items.forEach((item) => {
+            if (!STATUSES.includes(item.status)) {
+              item.status = '기획 확정';
+            }
+            if (!Array.isArray(item.referenceUrls)) {
+              item.referenceUrls = getItemRefUrls(item);
+            }
+            delete item.referenceUrl;
+          });
+        });
+        return data;
+      }
+
+      function statusClass(status) {
+        return 'status-' + String(status || '기획 확정').replace(/\s+/g, '');
+      }
+
+      function evKey(type) {
+        return String(type || '메모').replace(/\s+/g, '');
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(showToast._timer);
+        showToast._timer = setTimeout(() => {
+          el.classList.remove('show');
+        }, 2500);
+      }
+
+      function getCurrentMonth() {
+        return state.data.months.find((m) => m.id === state.activeTab) || null;
+      }
+
+      // Render Mode
+      function renderMode() {
+        document.body.classList.toggle('read-only', !CAN_EDIT);
+        document.body.classList.toggle('mode-admin', state.mode === 'admin');
+        document.body.classList.toggle('mode-client', state.mode === 'client');
+        document.getElementById('modeAdminBtn').classList.toggle('active', state.mode === 'admin');
+        document.getElementById('modeClientBtn').classList.toggle('active', state.mode === 'client');
+      }
+
+      // Render Primary Nav & Monthly Tabs
+      function renderTabs() {
+        const isMonthView = state.activeTab !== 'proposals' && state.activeTab !== 'calendar';
+        if (isMonthView) state.lastMonthId = state.activeTab;
+
+        const primaryNav = document.getElementById('primaryNav');
+        primaryNav.innerHTML = `
+          <button type="button" class="primary-nav-btn ${isMonthView ? 'active' : ''}" data-nav="months">
+            월별 보드
+            <span class="tab-count">${state.data.months.length}개월</span>
+          </button>
+          <button type="button" class="primary-nav-btn ${state.activeTab === 'proposals' ? 'active' : ''}" data-nav="proposals">
+            기획안
+            <span class="tab-count">${(state.data.monthlyProposals || []).reduce((acc, mp) => acc + (mp.files ? mp.files.length : 0), 0)}</span>
+          </button>
+          <button type="button" class="primary-nav-btn ${state.activeTab === 'calendar' ? 'active' : ''}" data-nav="calendar">
+            2027 달력
+            <span class="tab-count">${state.data.calendarEvents.length}</span>
+          </button>
+        `;
+
+        const monthsBar = document.getElementById('monthsBar');
+        monthsBar.style.display = isMonthView ? 'flex' : 'none';
+
+        const list = document.getElementById('tabsList');
+        list.innerHTML = state.data.months.map((m) => {
+          const active = state.activeTab === m.id ? 'active' : '';
+          return `<button type="button" class="tab-btn ${active}" data-tab="${escapeHtml(m.id)}">
+            ${escapeHtml(m.name)}
+            <span class="tab-count">${m.items.length}</span>
+          </button>`;
+        }).join('');
+
+        const addBtn = document.getElementById('addItemBtn');
+        const manageCatsBtn = document.getElementById('manageCatsBtn');
+        const delMonthBtn = document.getElementById('deleteMonthBtn');
+
+        if (state.activeTab === 'proposals') {
+          addBtn.style.display = 'inline-flex';
+          addBtn.textContent = '+ 기획안 업로드';
+          manageCatsBtn.style.display = 'none';
+          delMonthBtn.style.display = 'none';
+        } else if (state.activeTab === 'calendar') {
+          addBtn.style.display = 'inline-flex';
+          addBtn.textContent = '+ 일정 추가';
+          manageCatsBtn.style.display = 'none';
+          delMonthBtn.style.display = 'none';
+        } else {
+          addBtn.style.display = 'inline-flex';
+          addBtn.textContent = '+ 항목 추가';
+          manageCatsBtn.style.display = 'inline-flex';
+          const month = getCurrentMonth();
+          delMonthBtn.style.display = (month && !month.isDefault && state.data.months.length > 1) ? 'inline-flex' : 'none';
+        }
+      }
+
+      // Render Main
+      function renderMain() {
+        const container = document.getElementById('mainContent');
+        if (state.activeTab === 'proposals') {
+          renderProposalsView(container);
+        } else if (state.activeTab === 'calendar') {
+          renderCalendarView(container);
+        } else {
+          renderMonthView(container);
+        }
+      }
+
+      // ---- 1. Monthly View ----
+      function renderMonthView(container) {
+        const month = getCurrentMonth();
+        if (!month) {
+          container.innerHTML = '<div class="empty-state"><p>선택된 월이 없습니다.</p></div>';
+          return;
+        }
+
+        const total = month.items.length;
+        const planCount = month.items.filter((i) => i.status === '기획 확정').length;
+        const shootCount = month.items.filter((i) => i.status === '촬영 완료').length;
+        const doneCount = month.items.filter((i) => DONE_SET.has(i.status)).length;
+        const uploadedCount = month.items.filter((i) => i.status === '업로드 완료').length;
+        const progressPct = total > 0 ? Math.round((doneCount / total) * 100) : 0;
+
+        const catNames = getCatNames();
+        const catCounts = { '전체': total };
+        catNames.forEach((c) => {
+          catCounts[c] = month.items.filter((i) => i.category === c).length;
+        });
+
+        const q = state.searchQuery.trim().toLowerCase();
+        const filtered = [...month.items]
+          .sort((a, b) => (Number(a.order) || 0) - (Number(b.order) || 0))
+          .filter((item) => {
+            if (state.categoryFilter !== '전체' && item.category !== state.categoryFilter) return false;
+            if (state.statusFilter !== '전체' && item.status !== state.statusFilter) return false;
+            if (q) {
+              const hay = [item.title, item.feedback, item.category, item.status].join(' ').toLowerCase();
+              if (!hay.includes(q)) return false;
+            }
+            return true;
+          });
+
+        const kpiHtml = `
+          <section class="kpi-grid" aria-label="${escapeHtml(month.name)} 진행 요약">
+            <div class="kpi-card">
+              <div class="kpi-label">총 ${escapeHtml(month.name)} 편성</div>
+              <div class="kpi-value">총 ${total}편</div>
+              <div class="kpi-sub">${escapeHtml(catNames.slice(0, 4).join('·'))}</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">기획 확정</div>
+              <div class="kpi-value">${planCount}편</div>
+              <div class="kpi-sub">촬영 완료 ${shootCount}편</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">편집·업로드 완료</div>
+              <div class="kpi-value">${doneCount}편</div>
+              <div class="kpi-sub">업로드 완료 ${uploadedCount}편 포함</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">진행률</div>
+              <div class="kpi-value">${progressPct}%</div>
+              <div class="progress-track"><div class="progress-fill" style="width:${progressPct}%"></div></div>
+            </div>
+          </section>
+        `;
+
+        const filterHtml = `
+          <section class="filter-bar">
+            <div class="pill-filters" role="group" aria-label="분류 필터">
+              ${['전체', ...catNames].map((cat) => {
+                const toneCls = cat === '전체' ? '' : `tone-${getCatTone(cat)}`;
+                return `<button type="button" class="filter-pill ${toneCls} ${state.categoryFilter === cat ? 'active' : ''}" data-cat="${escapeHtml(cat)}">
+                  ${escapeHtml(cat)} <span style="opacity:0.78;font-variant-numeric:tabular-nums;">${catCounts[cat] || 0}</span>
+                </button>`;
+              }).join('')}
+            </div>
+            <div class="filter-controls">
+              <select class="select-input" id="statusFilterSelect" aria-label="상태 필터">
+                <option value="전체" ${state.statusFilter === '전체' ? 'selected' : ''}>전체 상태</option>
+                ${STATUSES.map((st) => `<option value="${escapeHtml(st)}" ${state.statusFilter === st ? 'selected' : ''}>${escapeHtml(st)}</option>`).join('')}
+              </select>
+              <input type="search" class="search-input" id="searchInput" value="${escapeHtml(state.searchQuery)}" placeholder="제목·분류·파일명 검색..." aria-label="콘텐츠 검색" />
+            </div>
+          </section>
+        `;
+
+        let listHtml = '';
+        if (filtered.length === 0) {
+          listHtml = `<div class="empty-state">
+            <p>조건에 맞는 콘텐츠가 없습니다.</p>
+            ${(state.statusFilter !== '전체' || q)
+              ? `<button type="button" class="btn btn-sm" id="clearFiltersBtn">필터 초기화</button>`
+              : ''}
+          </div>`;
+        } else {
+          listHtml = `<div class="cards-list">${filtered.map((item) => renderReelCard(item)).join('')}</div>`;
+        }
+
+        container.innerHTML = kpiHtml + filterHtml + listHtml;
+        bindFilterEvents();
+      }
+
+      function renderReelCard(item) {
+        const orderStr = String(item.order || 0).padStart(2, '0');
+        const hasTitle = Boolean(item.title && item.title.trim());
+        const titleText = hasTitle
+          ? escapeHtml(item.title)
+          : (state.mode === 'admin' ? '제목을 입력해 주세요 (클릭하여 편집)' : '제목 미정 · 기획 준비 중');
+
+        const vidUrl = safeUrl(item.videoUrl);
+        const refUrls = getItemRefUrls(item).map((u) => safeUrl(u)).filter(Boolean);
+
+        const isCompleted = item.status === '업로드 완료';
+        const isClosed = isCompleted && !state.expandedCompleted.has(item.id);
+        if (isClosed) {
+          const catToneClosed = getCatTone(item.category);
+          return `<article class="reel-card is-completed-closed">
+            <div class="closed-left">
+              <span class="closed-order">${orderStr}</span>
+              <span class="cat-pill cat-tone-${escapeHtml(catToneClosed)}">${escapeHtml(item.category)}</span>
+              <span class="status-rect-badge st-업로드완료">업로드 완료 ✓</span>
+              <span class="closed-title" data-action="${state.mode === 'admin' ? 'toggle-expand' : 'view'}" data-id="${escapeHtml(item.id)}">${hasTitle ? escapeHtml(item.title) : '제목 미정'}</span>
+            </div>
+            <div class="closed-right">
+              ${vidUrl ? `<a class="link-chip" style="height:27px;font-size:12px;padding:0 9px;" href="${escapeHtml(vidUrl)}" target="_blank" rel="noopener noreferrer">영상 ↗</a>` : ''}
+              <button type="button" class="btn btn-sm" data-action="toggle-expand" data-id="${escapeHtml(item.id)}">펼치기</button>
+            </div>
+          </article>`;
+        }
+
+        const catTone = getCatTone(item.category);
+        const catNames = getCatNames();
+        const catControl = state.mode === 'admin'
+          ? `<select class="cat-select cat-tone-${escapeHtml(catTone)}" data-action="quick-category" data-id="${escapeHtml(item.id)}" aria-label="분류 변경">
+              ${catNames.map((c) => `<option value="${escapeHtml(c)}" ${item.category === c ? 'selected' : ''}>${escapeHtml(c)}</option>`).join('')}
+            </select>`
+          : `<span class="cat-pill cat-tone-${escapeHtml(catTone)}">${escapeHtml(item.category)}</span>`;
+
+        const stKey = (st) => 'st-' + String(st || '').replace(/\s+/g, '');
+        const statusControl = state.mode === 'admin'
+          ? `<div class="status-seg-group" role="group" aria-label="상태 선택">
+              ${STATUSES.map((st) => `<button type="button" class="status-seg-btn ${stKey(st)} ${item.status === st ? 'active' : ''}" data-action="set-status" data-id="${escapeHtml(item.id)}" data-status="${escapeHtml(st)}">${escapeHtml(st)}</button>`).join('')}
+            </div>`
+          : `<span class="status-rect-badge ${stKey(item.status)}">${escapeHtml(item.status)}</span>`;
+
+        const linksArr = [];
+        if (vidUrl) {
+          if (state.mode === 'admin') {
+            linksArr.push(`<span class="chip-with-x"><a class="link-chip" href="${escapeHtml(vidUrl)}" target="_blank" rel="noopener noreferrer">영상 보기 ↗</a><button type="button" class="inline-x-btn" data-action="quick-clear-video" data-id="${escapeHtml(item.id)}" title="영상 링크 삭제" aria-label="영상 링크 삭제">&times;</button></span>`);
+          } else {
+            linksArr.push(`<a class="link-chip" href="${escapeHtml(vidUrl)}" target="_blank" rel="noopener noreferrer">영상 보기 ↗</a>`);
+          }
+        }
+
+        if (state.mode === 'admin') {
+          if (!vidUrl) linksArr.push(`<button type="button" class="missing-chip" data-action="edit" data-id="${escapeHtml(item.id)}">영상 미등록</button>`);
+        }
+
+        const actionsHtml = state.mode === 'admin'
+          ? `<div class="card-actions admin-only">
+              ${isCompleted ? `<button type="button" class="btn btn-sm" data-action="toggle-expand" data-id="${escapeHtml(item.id)}">접기</button>` : ''}
+              <button type="button" class="btn btn-sm" data-action="edit" data-id="${escapeHtml(item.id)}">편집</button>
+              <button type="button" class="btn btn-sm btn-danger" data-action="delete" data-id="${escapeHtml(item.id)}">삭제</button>
+            </div>`
+          : `<div class="card-actions">
+              ${isCompleted ? `<button type="button" class="btn btn-sm" data-action="toggle-expand" data-id="${escapeHtml(item.id)}">접기</button>` : ''}
+              <button type="button" class="btn btn-sm" data-action="view" data-id="${escapeHtml(item.id)}">상세 보기</button>
+            </div>`;
+
+        return `<article class="reel-card">
+          <div class="reel-card-order">
+            <span class="order-num">${orderStr}</span>
+            <span class="order-label">순서</span>
+          </div>
+          <div class="reel-card-body">
+            <div class="card-meta-row">
+              ${catControl}
+              ${statusControl}
+              ${item.feedback && item.feedback.trim() ? `<span class="feedback-dot">피드백 있음</span>` : ''}
+            </div>
+            ${refUrls.length ? `<div class="card-ref-section">${refUrls.map((u, idx) => `<a class="link-chip" style="height:26px;font-size:12px;padding:0 10px;" href="${escapeHtml(u)}" target="_blank" rel="noopener noreferrer">${refUrls.length === 1 ? '레퍼런스 ↗' : `레퍼런스 ${idx + 1} ↗`}</a>`).join('')}</div>` : ''}
+            <h3 class="card-title ${hasTitle ? '' : 'is-empty'}" data-action="${state.mode === 'admin' ? 'edit' : 'view'}" data-id="${escapeHtml(item.id)}">${titleText}</h3>
+            ${linksArr.length ? `<div class="card-links-row">${linksArr.join('')}</div>` : ''}
+          </div>
+          ${actionsHtml}
+        </article>`;
+      }
+
+      // ---- 2. Proposals View (1월~12월 Monthly Proposal Upload Hub) ----
+      function renderProposalsView(container) {
+        if (!Array.isArray(state.data.monthlyProposals) || state.data.monthlyProposals.length !== 12) {
+          state.data.monthlyProposals = getDefaultMonthlyProposals();
+        }
+        const months = state.data.monthlyProposals;
+        const monthItemCount = (m) => ((m.files ? m.files.length : 0) + (m.links ? m.links.length : 0));
+        const uploadedMonthsCount = months.filter((m) => monthItemCount(m) > 0).length;
+        const totalFiles = months.reduce((acc, m) => acc + (m.files ? m.files.length : 0), 0);
+        const totalLinks = months.reduce((acc, m) => acc + (m.links ? m.links.length : 0), 0);
+
+        const kpiHtml = `
+          <section class="kpi-grid" aria-label="기획안 업로드 요약">
+            <div class="kpi-card">
+              <div class="kpi-label">대상 기간</div>
+              <div class="kpi-value">1–12월</div>
+              <div class="kpi-sub">2027년 월별 기획안 보관함</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">업로드 완료 월</div>
+              <div class="kpi-value">${uploadedMonthsCount}개월</div>
+              <div class="kpi-sub">미등록 ${12 - uploadedMonthsCount}개월</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">총 기획안 자료</div>
+              <div class="kpi-value">${totalFiles + totalLinks}개</div>
+              <div class="kpi-sub">파일 ${totalFiles}개 · 링크 ${totalLinks}개</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">월별 등록률</div>
+              <div class="kpi-value">${Math.round((uploadedMonthsCount / 12) * 100)}%</div>
+              <div class="progress-track"><div class="progress-fill" style="width:${Math.round((uploadedMonthsCount / 12) * 100)}%"></div></div>
+            </div>
+          </section>
+        `;
+
+        const filterHtml = `
+          <section class="filter-bar">
+            <div class="pill-filters" role="group" aria-label="기획안 월 필터">
+              <button type="button" class="filter-pill ${state.proposalFilter === 'all' ? 'active' : ''}" data-prop-filter="all">전체 보기 (1–12월)</button>
+              <button type="button" class="filter-pill ${state.proposalFilter === 'uploaded' ? 'active' : ''}" data-prop-filter="uploaded">업로드 완료 (${uploadedMonthsCount})</button>
+            </div>
+            <span style="font-size:12.5px;color:var(--text-subtle);">
+              ${state.mode === 'admin' ? '상단 [+ 기획안 업로드] 또는 각 월의 [+ 업로드] 버튼을 눌러 등록하세요' : '업로드된 월별 기획안을 바로 미리보기·다운로드할 수 있습니다'}
+            </span>
+          </section>
+        `;
+
+        const visible = state.proposalFilter === 'uploaded'
+          ? months.filter((m) => monthItemCount(m) > 0)
+          : months;
+
+        let gridHtml = '';
+        if (visible.length === 0) {
+          gridHtml = `<div class="empty-state">
+            <p>아직 업로드된 기획안이 없습니다.</p>
+            <button type="button" class="btn btn-sm" data-prop-filter="all">전체 1–12월 보기</button>
+          </div>`;
+        } else {
+          gridHtml = `<div class="proposal-hub-grid">${visible.map((mp) => {
+            const files = mp.files || [];
+            const links = mp.links || [];
+            const totalCnt = files.length + links.length;
+            const hasAny = totalCnt > 0;
+
+            const fileRows = files.map((f) => {
+              const badge = getFileBadgeInfo(f.name, f.type);
+              return `<div class="uploaded-file-card" style="margin-top:0;">
+                <div class="uploaded-file-meta">
+                  <span class="file-type-badge ${badge.cls}">${escapeHtml(badge.label)}</span>
+                  <span class="uploaded-file-name" title="${escapeHtml(f.name)}">${escapeHtml(f.name)}</span>
+                  ${f.size ? `<span class="uploaded-file-size">${escapeHtml(f.size)}</span>` : ''}
+                  ${f.uploadedAt ? `<span class="prop-date-tag">${escapeHtml(f.uploadedAt)}</span>` : ''}
+                </div>
+                <div class="uploaded-file-actions">
+                  <button type="button" class="btn btn-sm" data-action="preview-file" data-fid="${escapeHtml(f.id)}" data-fname="${escapeHtml(f.name)}" data-ftype="${escapeHtml(f.type || '')}">미리보기 / 열기</button>
+                  <button type="button" class="btn btn-sm" data-action="download-file" data-fid="${escapeHtml(f.id)}" data-fname="${escapeHtml(f.name)}">다운로드</button>
+                  ${state.mode === 'admin' ? `<button type="button" class="inline-x-btn" data-action="del-month-prop-file" data-month="${mp.month}" data-fid="${escapeHtml(f.id)}" title="기획안 파일 삭제" aria-label="기획안 파일 삭제">&times;</button>` : ''}
+                </div>
+              </div>`;
+            });
+
+            const linkRows = links.map((lk) => {
+              const href = safeUrl(lk.url);
+              const labelText = lk.label || lk.url;
+              return `<div class="uploaded-file-card" style="margin-top:0;">
+                <div class="uploaded-file-meta">
+                  <span class="file-type-badge type-link">LINK</span>
+                  <span class="uploaded-file-name" title="${escapeHtml(lk.url)}">${escapeHtml(labelText)}</span>
+                  ${lk.uploadedAt ? `<span class="prop-date-tag">${escapeHtml(lk.uploadedAt)}</span>` : ''}
+                </div>
+                <div class="uploaded-file-actions">
+                  ${href ? `<a class="btn btn-sm" href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer">열기 ↗</a>` : ''}
+                  ${state.mode === 'admin' ? `<button type="button" class="inline-x-btn" data-action="del-month-prop-link" data-month="${mp.month}" data-lid="${escapeHtml(lk.id)}" title="기획안 링크 삭제" aria-label="기획안 링크 삭제">&times;</button>` : ''}
+                </div>
+              </div>`;
+            });
+
+            const bodyHtml = hasAny
+              ? `<div class="prop-files-list">${fileRows.join('')}${linkRows.join('')}</div>`
+              : `<p class="prop-empty-client">등록된 기획안이 없습니다.</p>`;
+
+            return `<article class="prop-month-card">
+              <div class="prop-month-header">
+                <div style="display:flex;align-items:center;gap:8px;">
+                  <h3 class="prop-month-title">2027년 ${mp.month}월</h3>
+                  <span class="prop-month-badge ${hasAny ? 'has-files' : ''}">${hasAny ? `${totalCnt}개` : '미등록'}</span>
+                </div>
+                ${state.mode === 'admin' ? `<button type="button" class="btn btn-sm" data-action="open-prop-upload" data-month="${mp.month}">+ 업로드</button>` : ''}
+              </div>
+              ${bodyHtml}
+            </article>`;
+          }).join('')}</div>`;
+        }
+
+        container.innerHTML = kpiHtml + filterHtml + gridHtml;
+
+        container.querySelectorAll('[data-prop-filter]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.proposalFilter = btn.dataset.propFilter;
+            renderMain();
+          });
+        });
+
+        async function uploadFilesToMonth(monthNum, fileList) {
+          const mp = state.data.monthlyProposals.find((m) => m.month === monthNum);
+          if (!mp || !fileList || !fileList.length) return;
+          if (!Array.isArray(mp.files)) mp.files = [];
+          for (const file of Array.from(fileList)) {
+            const fid = makeId('mpf');
+            await idbSaveFile(fid, file);
+            mp.files.push({
+              id: fid,
+              name: file.name,
+              size: formatBytes(file.size),
+              type: file.type || '',
+              uploadedAt: todayLabel()
+            });
+          }
+          saveState();
+          renderTabs();
+          renderMain();
+          showToast(`${monthNum}월 기획안 ${fileList.length}개 업로드 완료!`);
+        }
+
+        container.querySelectorAll('[data-prop-drop]').forEach((zone) => {
+          const mNum = Number(zone.dataset.propDrop);
+          const input = zone.querySelector(`[data-prop-input="${mNum}"]`);
+          zone.addEventListener('click', () => input.click());
+          zone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            zone.classList.add('dragover');
+          });
+          zone.addEventListener('dragleave', () => zone.classList.remove('dragover'));
+          zone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            zone.classList.remove('dragover');
+            if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length) {
+              uploadFilesToMonth(mNum, e.dataTransfer.files);
+            }
+          });
+          input.addEventListener('change', (e) => {
+            if (e.target.files && e.target.files.length) {
+              uploadFilesToMonth(mNum, e.target.files);
+            }
+            e.target.value = '';
+          });
+        });
+      }
+
+      // ---- 3. 2027 Calendar View ----
+      function renderCalendarView(container) {
+        const events = state.data.calendarEvents;
+        const eventsByDate = {};
+        events.forEach((ev) => {
+          if (!eventsByDate[ev.date]) eventsByDate[ev.date] = [];
+          eventsByDate[ev.date].push(ev);
+        });
+
+        const monthPills = `
+          <button type="button" class="cal-pill ${state.calendarMonth === 'all' ? 'active' : ''}" data-cal-month="all">전체 보기 (1–12월)</button>
+          ${Array.from({ length: 12 }, (_, m) => `
+            <button type="button" class="cal-pill ${state.calendarMonth === m ? 'active' : ''}" data-cal-month="${m}">${m + 1}월</button>
+          `).join('')}
+        `;
+
+        const legendHtml = `
+          <div class="cal-legend">
+            ${EVENT_TYPES.map((t) => `
+              <span class="legend-item">
+                <span class="legend-dot ev-dot-${evKey(t)}"></span>
+                ${escapeHtml(t)}
+              </span>
+            `).join('')}
+            <span style="margin-left:auto;color:var(--text-subtle);">
+              ${state.mode === 'admin' ? '날짜를 클릭해 일정 추가·수정' : '일정이 있는 날짜를 클릭해 상세 확인'}
+            </span>
+          </div>
+        `;
+
+        const monthsToRender = state.calendarMonth === 'all'
+          ? Array.from({ length: 12 }, (_, i) => i)
+          : [Number(state.calendarMonth)];
+
+        const isSingle = state.calendarMonth !== 'all';
+
+        const cardsHtml = monthsToRender.map((mIdx) => {
+          const firstDay = new Date(2027, mIdx, 1).getDay(); // 0 = Sun
+          const daysInMonth = new Date(2027, mIdx + 1, 0).getDate();
+          const mStr = String(mIdx + 1).padStart(2, '0');
+          let monthEventCount = 0;
+
+          const cells = [];
+          for (let e = 0; e < firstDay; e++) {
+            cells.push(`<div class="cal-day empty"></div>`);
+          }
+          for (let d = 1; d <= daysInMonth; d++) {
+            const ds = `2027-${mStr}-${String(d).padStart(2, '0')}`;
+            const wd = new Date(2027, mIdx, d).getDay();
+            const dayEvents = eventsByDate[ds] || [];
+            monthEventCount += dayEvents.length;
+            const wdCls = wd === 0 ? 'sun' : (wd === 6 ? 'sat' : '');
+            const hasCls = dayEvents.length ? 'has-event' : '';
+
+            let innerEv = '';
+            if (isSingle && dayEvents.length) {
+              innerEv = `<div class="cal-ev-pills">${dayEvents.slice(0, 3).map((ev) => `
+                <div class="cal-ev-mini ev-border-${evKey(ev.type)}" title="${escapeHtml(ev.title)}">${escapeHtml(ev.title)}</div>
+              `).join('')}${dayEvents.length > 3 ? `<div style="font-size:10px;color:var(--text-muted);">+${dayEvents.length - 3}건 더</div>` : ''}</div>`;
+            } else if (dayEvents.length) {
+              innerEv = `<div class="cal-dots">${dayEvents.slice(0, 4).map((ev) => `
+                <span class="cal-dot ev-dot-${evKey(ev.type)}" title="${escapeHtml(ev.type + ': ' + ev.title)}"></span>
+              `).join('')}</div>`;
+            }
+
+            cells.push(`<button type="button" class="cal-day ${wdCls} ${hasCls}" data-action="cal-day" data-date="${ds}" aria-label="2027년 ${mIdx + 1}월 ${d}일">
+              <span class="cal-day-num">${d}</span>
+              ${innerEv}
+            </button>`);
+          }
+
+          return `<section class="cal-month-card">
+            <div class="cal-month-header">
+              <h3 class="cal-month-title" data-cal-month="${mIdx}">2027년 ${mIdx + 1}월</h3>
+              <span class="cal-month-evcount">${monthEventCount > 0 ? `일정 ${monthEventCount}건` : '일정 없음'}</span>
+            </div>
+            <div class="cal-weekdays">
+              <div class="cal-weekday sun">일</div>
+              <div class="cal-weekday">월</div>
+              <div class="cal-weekday">화</div>
+              <div class="cal-weekday">수</div>
+              <div class="cal-weekday">목</div>
+              <div class="cal-weekday">금</div>
+              <div class="cal-weekday sat">토</div>
+            </div>
+            <div class="cal-days">${cells.join('')}</div>
+          </section>`;
+        }).join('');
+
+        container.innerHTML = `
+          <section class="cal-controls">
+            <div class="cal-month-pills" role="group" aria-label="2027년 월 선택">
+              ${monthPills}
+            </div>
+          </section>
+          ${legendHtml}
+          <div class="cal-year-grid ${isSingle ? 'single-month' : ''}">${cardsHtml}</div>
+        `;
+
+        container.querySelectorAll('[data-cal-month]').forEach((el) => {
+          el.addEventListener('click', () => {
+            const val = el.dataset.calMonth;
+            state.calendarMonth = val === 'all' ? 'all' : Number(val);
+            renderMain();
+          });
+        });
+      }
+
+      function bindFilterEvents() {
+        document.querySelectorAll('.filter-pill').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.categoryFilter = btn.dataset.cat;
+            renderMain();
+          });
+        });
+
+        const statusSel = document.getElementById('statusFilterSelect');
+        if (statusSel) {
+          statusSel.addEventListener('change', (e) => {
+            state.statusFilter = e.target.value;
+            renderMain();
+          });
+        }
+
+        const searchEl = document.getElementById('searchInput');
+        if (searchEl) {
+          searchEl.addEventListener('input', (e) => {
+            const val = e.target.value;
+            const pos = e.target.selectionStart;
+            state.searchQuery = val;
+            renderMain();
+            const newSearch = document.getElementById('searchInput');
+            if (newSearch) {
+              newSearch.focus();
+              try { newSearch.setSelectionRange(pos, pos); } catch (_) {}
+            }
+          });
+        }
+
+        const clearBtn = document.getElementById('clearFiltersBtn');
+        if (clearBtn) {
+          clearBtn.addEventListener('click', () => {
+            state.categoryFilter = '전체';
+            state.statusFilter = '전체';
+            state.searchQuery = '';
+            renderMain();
+          });
+        }
+      }
+
+      function renderAll() {
+        renderMode();
+        renderTabs();
+        renderMain();
+        updateSavedLabel();
+      }
+
+      // Modals
+      function openDrawer(title, bodyHtml, footerHtml) {
+        document.getElementById('drawerTitle').textContent = title;
+        document.getElementById('drawerBody').innerHTML = bodyHtml;
+        document.getElementById('drawerFooter').innerHTML = footerHtml;
+        document.getElementById('drawerBackdrop').classList.add('open');
+      }
+      function closeDrawer() {
+        document.getElementById('drawerBackdrop').classList.remove('open');
+      }
+      function openDialog(title, bodyHtml, footerHtml) {
+        document.getElementById('dialogTitle').textContent = title;
+        document.getElementById('dialogBody').innerHTML = bodyHtml;
+        document.getElementById('dialogFooter').innerHTML = footerHtml;
+        document.getElementById('dialogBackdrop').classList.add('open');
+      }
+      function closeDialog() {
+        document.getElementById('dialogBackdrop').classList.remove('open');
+        const dialogEl = document.querySelector('#dialogBackdrop .dialog');
+        if (dialogEl) dialogEl.classList.remove('wide');
+      }
+
+      function bindUploadDropzone(prefix, initialMeta, onChange) {
+        const dropzone = document.getElementById(prefix + 'Dropzone');
+        const input = document.getElementById(prefix + 'FileInput');
+        const statusWrap = document.getElementById(prefix + 'FileStatus');
+
+        function renderMeta(meta) {
+          if (!meta.fileName) {
+            statusWrap.innerHTML = '';
+            return;
+          }
+          const badge = getFileBadgeInfo(meta.fileName, meta.fileType);
+          statusWrap.innerHTML = `<div class="uploaded-file-card">
+            <div class="uploaded-file-meta">
+              <span class="file-type-badge ${badge.cls}">${escapeHtml(badge.label)}</span>
+              <span class="uploaded-file-name" title="${escapeHtml(meta.fileName)}">${escapeHtml(meta.fileName)}</span>
+              ${meta.fileSize ? `<span class="uploaded-file-size">${escapeHtml(meta.fileSize)}</span>` : ''}
+            </div>
+            <div class="uploaded-file-actions">
+              <button type="button" class="btn btn-sm" id="${prefix}ReplaceBtn">파일 교체</button>
+              <button type="button" class="btn btn-sm btn-danger" id="${prefix}RemoveBtn">삭제</button>
+            </div>
+          </div>`;
+          document.getElementById(prefix + 'ReplaceBtn').addEventListener('click', () => input.click());
+          document.getElementById(prefix + 'RemoveBtn').addEventListener('click', () => {
+            input.value = '';
+            onChange({ fileId: '', fileName: '', fileSize: '', fileType: '', fileObj: null, removed: true });
+            renderMeta({ fileName: '' });
+          });
+        }
+
+        function handleFile(file) {
+          if (!file) return;
+          const meta = {
+            fileId: initialMeta.fileId || makeId('pfile'),
+            fileName: file.name,
+            fileSize: formatBytes(file.size),
+            fileType: file.type || '',
+            fileObj: file,
+            removed: false
+          };
+          onChange(meta);
+          renderMeta(meta);
+        }
+
+        dropzone.addEventListener('click', () => input.click());
+        dropzone.addEventListener('dragover', (e) => {
+          e.preventDefault();
+          dropzone.classList.add('dragover');
+        });
+        dropzone.addEventListener('dragleave', () => dropzone.classList.remove('dragover'));
+        dropzone.addEventListener('drop', (e) => {
+          e.preventDefault();
+          dropzone.classList.remove('dragover');
+          const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+          if (f) handleFile(f);
+        });
+        input.addEventListener('change', (e) => {
+          const f = e.target.files && e.target.files[0];
+          if (f) handleFile(f);
+        });
+
+        renderMeta(initialMeta);
+      }
+
+      // Monthly Item Editor
+      function openItemEditor(item, isNew) {
+        const month = getCurrentMonth();
+        if (!month) return;
+
+        const body = `
+          <form id="itemEditForm">
+            <div class="ref-url-section">
+              <div class="ref-url-header">
+                <label class="form-label" style="margin-bottom:0;">레퍼런스 URL</label>
+                <button type="button" class="btn btn-sm" id="addRefUrlBtn">+ 추가</button>
+              </div>
+              <div id="refUrlsContainer"></div>
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="fTitle" style="letter-spacing:0.01em;">업로드 영상제목</label>
+              <input class="form-input" id="fTitle" type="text" style="letter-spacing:0.01em;padding:10px 12px;" value="${escapeHtml(item.title)}" placeholder="예: 부모님 폰 바꿀 때 꼭 확인할 3가지" />
+            </div>
+            <div class="form-grid-3">
+              <div class="form-field">
+                <label class="form-label" for="fOrder">업로드 순서</label>
+                <input class="form-input" id="fOrder" type="number" min="1" max="99" value="${escapeHtml(item.order)}" required />
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="fCategory">분류</label>
+                <select class="form-select" id="fCategory">
+                  ${getCatNames().map((c) => `<option value="${escapeHtml(c)}" ${item.category === c ? 'selected' : ''}>${escapeHtml(c)}</option>`).join('')}
+                </select>
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="fStatus">상태</label>
+                <select class="form-select" id="fStatus">
+                  ${STATUSES.map((s) => `<option value="${escapeHtml(s)}" ${item.status === s ? 'selected' : ''}>${escapeHtml(s)}</option>`).join('')}
+                </select>
+              </div>
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="fVideoUrl">영상 링크 URL</label>
+              <div class="ref-url-row">
+                <input class="form-input" id="fVideoUrl" type="text" value="${escapeHtml(item.videoUrl)}" placeholder="Google Drive, YouTube, Instagram 링크 등" />
+                <button type="button" class="ref-url-del" id="clearVideoUrlBtn" title="영상 링크 지우기" aria-label="영상 링크 지우기">&times;</button>
+              </div>
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="fFeedback">광고주 피드백</label>
+              <textarea class="form-textarea" id="fFeedback" placeholder="수정 요청 사항이나 승인 코멘트를 기록하세요">${escapeHtml(item.feedback)}</textarea>
+            </div>
+          </form>
+        `;
+        const footer = `
+          <div>${isNew ? '' : `<button type="button" class="btn btn-danger" id="drawerDeleteItemBtn">삭제</button>`}</div>
+          <div style="display:flex;gap:8px;">
+            <button type="button" class="btn" id="drawerCancelBtn">취소</button>
+            <button type="button" class="btn btn-primary" id="drawerSaveBtn">${isNew ? '추가하기' : '저장하기'}</button>
+          </div>
+        `;
+        openDrawer(`${month.name} · ${isNew ? '새 항목 추가' : '항목 편집'}`, body, footer);
+
+        const refList = getItemRefUrls(item);
+        if (refList.length === 0) refList.push('');
+
+        function renderRefUrlInputs() {
+          const wrap = document.getElementById('refUrlsContainer');
+          wrap.innerHTML = refList.map((val, idx) => `
+            <div class="ref-url-row">
+              <input class="form-input" type="text" data-ref-idx="${idx}" value="${escapeHtml(val)}" placeholder="https://www.instagram.com/reel/..." />
+              <button type="button" class="ref-url-del" data-ref-del="${idx}" title="삭제" aria-label="레퍼런스 URL 삭제">&times;</button>
+            </div>
+          `).join('');
+
+          wrap.querySelectorAll('[data-ref-idx]').forEach((inp) => {
+            inp.addEventListener('input', (e) => {
+              refList[Number(e.target.dataset.refIdx)] = e.target.value;
+            });
+          });
+          wrap.querySelectorAll('[data-ref-del]').forEach((btn) => {
+            btn.addEventListener('click', (e) => {
+              const idx = Number(e.target.dataset.refDel);
+              if (refList.length <= 1) {
+                refList[0] = '';
+              } else {
+                refList.splice(idx, 1);
+              }
+              renderRefUrlInputs();
+            });
+          });
+        }
+
+        renderRefUrlInputs();
+        document.getElementById('addRefUrlBtn').addEventListener('click', () => {
+          refList.push('');
+          renderRefUrlInputs();
+          const inputs = document.querySelectorAll('#refUrlsContainer input');
+          if (inputs.length) inputs[inputs.length - 1].focus();
+        });
+
+        document.getElementById('clearVideoUrlBtn').addEventListener('click', () => {
+          document.getElementById('fVideoUrl').value = '';
+          document.getElementById('fVideoUrl').focus();
+        });
+
+        document.getElementById('drawerCancelBtn').addEventListener('click', closeDrawer);
+        if (!isNew) {
+          document.getElementById('drawerDeleteItemBtn').addEventListener('click', () => {
+            closeDrawer();
+            confirmDeleteItem(item.id);
+          });
+        }
+        document.getElementById('drawerSaveBtn').addEventListener('click', async () => {
+          const updated = {
+            id: item.id,
+            order: Math.max(1, parseInt(document.getElementById('fOrder').value, 10) || 1),
+            category: document.getElementById('fCategory').value,
+            status: document.getElementById('fStatus').value,
+            title: document.getElementById('fTitle').value.trim(),
+            videoUrl: document.getElementById('fVideoUrl').value.trim(),
+            referenceUrls: refList.map((u) => u.trim()).filter(Boolean),
+            feedback: document.getElementById('fFeedback').value.trim()
+          };
+          if (isNew) {
+            month.items.push(updated);
+          } else {
+            const idx = month.items.findIndex((i) => i.id === item.id);
+            if (idx !== -1) month.items[idx] = updated;
+          }
+          saveState();
+          closeDrawer();
+          renderTabs();
+          renderMain();
+          showToast(isNew ? '항목이 추가되었습니다.' : '변경 사항이 저장되었습니다.');
+        });
+      }
+
+      // Monthly Item Read-only
+      function openItemReadonly(item) {
+        const month = getCurrentMonth();
+        const vidUrl = safeUrl(item.videoUrl);
+        const refUrls = getItemRefUrls(item).map((u) => safeUrl(u)).filter(Boolean);
+
+        const links = [];
+        if (vidUrl) links.push(`<a class="link-chip" href="${escapeHtml(vidUrl)}" target="_blank" rel="noopener noreferrer">영상 보기 ↗</a>`);
+
+        const body = `
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:16px;">
+            <span class="cat-pill cat-tone-${escapeHtml(getCatTone(item.category))}">${escapeHtml(item.category)}</span>
+            <span class="status-rect-badge st-${escapeHtml(String(item.status || '').replace(/\s+/g, ''))}">${escapeHtml(item.status)}</span>
+          </div>
+          ${refUrls.length ? `<div class="readonly-section" style="margin-bottom:24px;padding-bottom:18px;">
+            <div class="readonly-label">레퍼런스 URL</div>
+            <div class="card-links-row" style="margin-top:6px;">
+              ${refUrls.map((u, idx) => `<a class="link-chip" href="${escapeHtml(u)}" target="_blank" rel="noopener noreferrer">${refUrls.length === 1 ? '레퍼런스 보기 ↗' : `레퍼런스 ${idx + 1} ↗`}</a>`).join('')}
+            </div>
+          </div>` : ''}
+          <div class="readonly-section">
+            <div class="readonly-label">업로드 영상제목</div>
+            <p class="readonly-value ${item.title ? '' : 'readonly-empty'}" style="letter-spacing:0.01em;line-height:1.5;">${item.title ? escapeHtml(item.title) : '제목 미정 · 기획 준비 중'}</p>
+          </div>
+          <div class="readonly-section">
+            <div class="readonly-label">영상 링크</div>
+            ${links.length ? `<div class="card-links-row" style="margin-top:6px;">${links.join('')}</div>` : `<p class="readonly-value readonly-empty">등록된 영상 링크가 없습니다.</p>`}
+          </div>
+          ${item.feedback ? `
+          <div class="readonly-section">
+            <div class="readonly-label">광고주 피드백</div>
+            <p class="readonly-value">${escapeHtml(item.feedback)}</p>
+          </div>` : ''}
+        `;
+        const footer = `<div style="margin-left:auto;"><button type="button" class="btn btn-primary" id="drawerOkBtn">닫기</button></div>`;
+        openDrawer(`${month ? month.name : ''} · ${String(item.order).padStart(2, '0')}번 콘텐츠`, body, footer);
+        document.getElementById('drawerOkBtn').addEventListener('click', closeDrawer);
+        document.getElementById('drawerBody').querySelectorAll('[data-action]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            if (btn.dataset.action === 'preview-file') {
+              previewProposalFile(btn.dataset.fid, btn.dataset.fname, btn.dataset.ftype);
+            } else if (btn.dataset.action === 'download-file') {
+              downloadProposalFile(btn.dataset.fid, btn.dataset.fname);
+            }
+          });
+        });
+      }
+
+      // Dedicated Proposal Upload Modal
+      function openProposalUploadModal(preselectedMonth) {
+        const defaultMonth = preselectedMonth || 1;
+        const d = new Date();
+        const pad = (n) => String(n).padStart(2, '0');
+        const todayIso = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+        let queuedFiles = [];
+
+        const body = `
+          <div class="form-grid-2">
+            <div class="form-field">
+              <label class="form-label" for="upMonthSelect">대상 월</label>
+              <select class="form-select" id="upMonthSelect">
+                ${Array.from({ length: 12 }, (_, i) => `<option value="${i + 1}" ${(i + 1) === defaultMonth ? 'selected' : ''}>2027년 ${i + 1}월</option>`).join('')}
+              </select>
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="upDateInput">업로드 날짜</label>
+              <input class="form-input" id="upDateInput" type="date" value="${todayIso}" />
+            </div>
+          </div>
+          <div class="form-field" style="padding-bottom:14px;margin-bottom:14px;border-bottom:1px solid var(--border);">
+            <label class="form-label">기획안 파일 선택 (선택 · 다중 업로드 가능)</label>
+            <div class="upload-dropzone" id="modalPropDropzone">
+              <p class="upload-dropzone-title">클릭하거나 파일을 이곳에 끌어다 놓으세요</p>
+              <p class="upload-dropzone-sub">.pdf, .png, .jpg, .webp, .ppt, .pptx, .doc, .docx 지원</p>
+              <input type="file" id="modalPropFileInput" accept=".pdf,.png,.jpg,.jpeg,.webp,.ppt,.pptx,.doc,.docx" multiple style="display:none" />
+            </div>
+            <div id="queuedFilesList" style="margin-top:8px;"></div>
+          </div>
+          <div class="form-field" style="margin-bottom:0;">
+            <label class="form-label" for="upLinkUrlInput">링크 삽입 URL (선택 · 노션 / 구글 문서 / 드라이브)</label>
+            <input class="form-input" id="upLinkUrlInput" type="text" placeholder="https://..." style="margin-bottom:8px;" />
+            <input class="form-input" id="upLinkLabelInput" type="text" placeholder="링크 이름 (선택 · 예: 3월 기획안 노션)" />
+            <p class="form-hint">파일과 링크 중 하나만 넣거나 둘 다 함께 등록할 수 있습니다. [웹사이트 파일 저장]을 누르면 파일과 링크가 함께 담깁니다.</p>
+          </div>
+        `;
+        const footer = `
+          <div style="margin-left:auto;display:flex;gap:8px;">
+            <button type="button" class="btn" id="upCancelBtn">취소</button>
+            <button type="button" class="btn btn-primary" id="upSaveBtn">업로드 저장</button>
+          </div>
+        `;
+        openDialog('기획안 업로드', body, footer);
+
+        const dropzone = document.getElementById('modalPropDropzone');
+        const input = document.getElementById('modalPropFileInput');
+        const listWrap = document.getElementById('queuedFilesList');
+
+        function renderQueue() {
+          if (!queuedFiles.length) {
+            listWrap.innerHTML = '';
+            return;
+          }
+          listWrap.innerHTML = queuedFiles.map((f, idx) => {
+            const badge = getFileBadgeInfo(f.name, f.type);
+            return `<div class="queued-file-row">
+              <div style="display:flex;align-items:center;gap:7px;min-width:0;">
+                <span class="file-type-badge ${badge.cls}">${escapeHtml(badge.label)}</span>
+                <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--text);font-weight:600;">${escapeHtml(f.name)}</span>
+                <span style="color:var(--text-subtle);font-size:11.5px;flex-shrink:0;">${escapeHtml(formatBytes(f.size))}</span>
+              </div>
+              <button type="button" class="inline-x-btn" data-qdel="${idx}" aria-label="제외">&times;</button>
+            </div>`;
+          }).join('');
+          listWrap.querySelectorAll('[data-qdel]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              queuedFiles.splice(Number(btn.dataset.qdel), 1);
+              renderQueue();
+            });
+          });
+        }
+
+        function addFiles(fileList) {
+          if (!fileList) return;
+          Array.from(fileList).forEach((f) => queuedFiles.push(f));
+          renderQueue();
+        }
+
+        dropzone.addEventListener('click', () => input.click());
+        dropzone.addEventListener('dragover', (e) => {
+          e.preventDefault();
+          dropzone.classList.add('dragover');
+        });
+        dropzone.addEventListener('dragleave', () => dropzone.classList.remove('dragover'));
+        dropzone.addEventListener('drop', (e) => {
+          e.preventDefault();
+          dropzone.classList.remove('dragover');
+          if (e.dataTransfer && e.dataTransfer.files) addFiles(e.dataTransfer.files);
+        });
+        input.addEventListener('change', (e) => {
+          if (e.target.files) addFiles(e.target.files);
+          e.target.value = '';
+        });
+
+        document.getElementById('upCancelBtn').addEventListener('click', closeDialog);
+        document.getElementById('upSaveBtn').addEventListener('click', async () => {
+          const rawLinkUrl = document.getElementById('upLinkUrlInput').value.trim();
+          const rawLinkLabel = document.getElementById('upLinkLabelInput').value.trim();
+          const validUrl = safeUrl(rawLinkUrl);
+
+          if (rawLinkUrl && !validUrl) {
+            showToast('올바른 링크 URL(https://...)을 입력해 주세요.');
+            return;
+          }
+          if (!queuedFiles.length && !validUrl) {
+            showToast('업로드할 파일이나 링크 URL 중 하나 이상을 입력해 주세요.');
+            return;
+          }
+
+          const monthNum = Number(document.getElementById('upMonthSelect').value);
+          const rawDate = document.getElementById('upDateInput').value || todayIso;
+          const dateLabel = rawDate.replace(/-/g, '.');
+          const mp = state.data.monthlyProposals.find((m) => m.month === monthNum);
+          if (!mp) return;
+          if (!Array.isArray(mp.files)) mp.files = [];
+          if (!Array.isArray(mp.links)) mp.links = [];
+
+          for (const file of queuedFiles) {
+            const fid = makeId('mpf');
+            await idbSaveFile(fid, file);
+            mp.files.push({
+              id: fid,
+              name: file.name,
+              size: formatBytes(file.size),
+              type: file.type || '',
+              uploadedAt: dateLabel
+            });
+          }
+
+          if (validUrl) {
+            mp.links.push({
+              id: makeId('mpl'),
+              url: validUrl,
+              label: rawLinkLabel || validUrl,
+              uploadedAt: dateLabel
+            });
+          }
+
+          saveState();
+          closeDialog();
+          renderTabs();
+          renderMain();
+          const parts = [];
+          if (queuedFiles.length) parts.push(`파일 ${queuedFiles.length}개`);
+          if (validUrl) parts.push('링크 1개');
+          showToast(`${monthNum}월 기획안(${parts.join(' · ')}) 저장 완료!`);
+        });
+      }
+
+      // Calendar Day Modal
+      function openCalendarDayModal(dateStr) {
+        const parts = dateStr.split('-');
+        const label = `${parts[0]}년 ${Number(parts[1])}월 ${Number(parts[2])}일`;
+        const dayEvents = state.data.calendarEvents.filter((ev) => ev.date === dateStr);
+
+        if (state.mode === 'client') {
+          if (dayEvents.length === 0) return;
+          const body = dayEvents.map((ev) => `
+            <div class="cal-event-list-item" style="border-left-color:${EVENT_COLORS[ev.type] || '#B4B4C0'}">
+              <div>
+                <div style="font-size:12px;font-weight:700;color:${EVENT_COLORS[ev.type] || '#B4B4C0'};margin-bottom:3px;">${escapeHtml(ev.type)}</div>
+                <div style="font-size:14.5px;font-weight:700;color:var(--text);">${escapeHtml(ev.title)}</div>
+                ${ev.memo ? `<div style="font-size:13px;color:var(--text-muted);margin-top:4px;white-space:pre-line;">${escapeHtml(ev.memo)}</div>` : ''}
+              </div>
+            </div>
+          `).join('');
+          const footer = `<div style="margin-left:auto;"><button type="button" class="btn btn-primary" id="dlgOkBtn">닫기</button></div>`;
+          openDialog(label, body, footer);
+          document.getElementById('dlgOkBtn').addEventListener('click', closeDialog);
+          return;
+        }
+
+        const listHtml = dayEvents.length
+          ? dayEvents.map((ev) => `
+              <div class="cal-event-list-item" style="border-left-color:${EVENT_COLORS[ev.type] || '#B4B4C0'}">
+                <div style="min-width:0;">
+                  <div style="font-size:11.5px;font-weight:700;color:${EVENT_COLORS[ev.type] || '#B4B4C0'};margin-bottom:2px;">${escapeHtml(ev.type)}</div>
+                  <div style="font-size:14px;font-weight:700;color:var(--text);">${escapeHtml(ev.title)}</div>
+                  ${ev.memo ? `<div style="font-size:12.5px;color:var(--text-muted);margin-top:2px;">${escapeHtml(ev.memo)}</div>` : ''}
+                </div>
+                <button type="button" class="btn btn-sm btn-danger" data-del-ev="${escapeHtml(ev.id)}">삭제</button>
+              </div>
+            `).join('')
+          : `<p style="font-size:13px;color:var(--text-subtle);margin:0 0 14px;">등록된 일정이 없습니다.</p>`;
+
+        const formHtml = `
+          <div style="border-top:1px solid var(--border);padding-top:14px;margin-top:8px;">
+            <div style="font-size:13px;font-weight:700;color:var(--text);margin-bottom:10px;">새 일정 추가</div>
+            <div class="form-grid-2">
+              <div class="form-field">
+                <label class="form-label" for="evDate">날짜</label>
+                <input class="form-input" id="evDate" type="date" min="2027-01-01" max="2027-12-31" value="${escapeHtml(dateStr)}" />
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="evType">유형</label>
+                <select class="form-select" id="evType">
+                  ${EVENT_TYPES.map((t) => `<option value="${escapeHtml(t)}">${escapeHtml(t)}</option>`).join('')}
+                </select>
+              </div>
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="evTitle">일정 제목</label>
+              <input class="form-input" id="evTitle" type="text" placeholder="예: 3월 촬영 진행" />
+            </div>
+            <div class="form-field" style="margin-bottom:0;">
+              <label class="form-label" for="evMemo">메모 (선택)</label>
+              <textarea class="form-textarea" id="evMemo" placeholder="장소, 시간, 준비물 등"></textarea>
+            </div>
+          </div>
+        `;
+
+        const footer = `
+          <div style="margin-left:auto;display:flex;gap:8px;">
+            <button type="button" class="btn" id="dlgCancelBtn">닫기</button>
+            <button type="button" class="btn btn-primary" id="evSaveBtn">일정 추가</button>
+          </div>
+        `;
+        openDialog(`${label} 일정`, listHtml + formHtml, footer);
+
+        document.querySelectorAll('[data-del-ev]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const evId = btn.dataset.delEv;
+            state.data.calendarEvents = state.data.calendarEvents.filter((e) => e.id !== evId);
+            saveState();
+            renderTabs();
+            renderMain();
+            openCalendarDayModal(dateStr);
+            showToast('일정이 삭제되었습니다.');
+          });
+        });
+
+        document.getElementById('dlgCancelBtn').addEventListener('click', closeDialog);
+        document.getElementById('evSaveBtn').addEventListener('click', () => {
+          const titleVal = document.getElementById('evTitle').value.trim();
+          const dVal = document.getElementById('evDate').value || dateStr;
+          if (!titleVal) {
+            showToast('일정 제목을 입력해 주세요.');
+            return;
+          }
+          state.data.calendarEvents.push({
+            id: makeId('ev'),
+            date: dVal,
+            type: document.getElementById('evType').value,
+            title: titleVal,
+            memo: document.getElementById('evMemo').value.trim()
+          });
+          saveState();
+          renderTabs();
+          renderMain();
+          openCalendarDayModal(dVal);
+          showToast('일정이 추가되었습니다.');
+        });
+      }
+
+      // Confirm Deletes
+      function confirmDeleteItem(itemId) {
+        const month = getCurrentMonth();
+        if (!month) return;
+        const item = month.items.find((i) => i.id === itemId);
+        if (!item) return;
+        openDialog(
+          '항목 삭제 확인',
+          `<p style="margin:0;font-size:14px;">${escapeHtml(month.name)} <strong>${String(item.order).padStart(2, '0')}번</strong> ${item.title ? `「${escapeHtml(item.title)}」` : `(${escapeHtml(item.category)})`} 항목을 삭제할까요?</p>`,
+          `<div style="margin-left:auto;display:flex;gap:8px;">
+            <button type="button" class="btn" id="dlgCancel">취소</button>
+            <button type="button" class="btn btn-danger" id="dlgConfirm">삭제</button>
+          </div>`
+        );
+        document.getElementById('dlgCancel').addEventListener('click', closeDialog);
+        document.getElementById('dlgConfirm').addEventListener('click', () => {
+          month.items = month.items.filter((i) => i.id !== itemId);
+          saveState();
+          closeDialog();
+          renderTabs();
+          renderMain();
+          showToast('항목이 삭제되었습니다.');
+        });
+      }
+
+      function confirmDeleteProposal(propId) {
+        const prop = state.data.proposals.find((p) => p.id === propId);
+        if (!prop) return;
+        openDialog(
+          '기획안 삭제 확인',
+          `<p style="margin:0;font-size:14px;">「${escapeHtml(prop.title)}」 기획안을 삭제할까요?</p>`,
+          `<div style="margin-left:auto;display:flex;gap:8px;">
+            <button type="button" class="btn" id="dlgCancel">취소</button>
+            <button type="button" class="btn btn-danger" id="dlgConfirm">삭제</button>
+          </div>`
+        );
+        document.getElementById('dlgCancel').addEventListener('click', closeDialog);
+        document.getElementById('dlgConfirm').addEventListener('click', () => {
+          if (prop.proposalFileId) idbDeleteFile(prop.proposalFileId);
+          state.data.proposals = state.data.proposals.filter((p) => p.id !== propId);
+          saveState();
+          closeDialog();
+          renderTabs();
+          renderMain();
+          showToast('기획안이 삭제되었습니다.');
+        });
+      }
+
+      // Add Month Dialog
+      function openAddMonthDialog() {
+        const suggestedNum = state.data.months.length + 1;
+        const body = `
+          <div class="form-field">
+            <label class="form-label" for="newMonthName">새 월 이름</label>
+            <input class="form-input" id="newMonthName" type="text" value="${suggestedNum}월" placeholder="예: 7월" />
+          </div>
+          <div class="form-field" style="margin-bottom:0;">
+            <label class="form-label" for="newMonthTemplate">초기 구성</label>
+            <select class="form-select" id="newMonthTemplate">
+              <option value="template">기본 8편 균형 템플릿 (분류 각 2편)</option>
+              <option value="empty">빈 보드로 시작</option>
+            </select>
+          </div>
+        `;
+        const footer = `
+          <div style="margin-left:auto;display:flex;gap:8px;">
+            <button type="button" class="btn" id="dlgCancel">취소</button>
+            <button type="button" class="btn btn-primary" id="dlgConfirm">생성</button>
+          </div>
+        `;
+        openDialog('새 월 탭 추가', body, footer);
+        document.getElementById('dlgCancel').addEventListener('click', closeDialog);
+        document.getElementById('dlgConfirm').addEventListener('click', () => {
+          const name = document.getElementById('newMonthName').value.trim();
+          if (!name) {
+            showToast('월 이름을 입력해 주세요.');
+            return;
+          }
+          const tpl = document.getElementById('newMonthTemplate').value;
+          const items = tpl === 'template' ? createStarterItems(makeId('it')) : [];
+          const newMonth = { id: makeId('m'), name, isDefault: false, items };
+          state.data.months.push(newMonth);
+          saveState();
+          state.activeTab = newMonth.id;
+          state.categoryFilter = '전체';
+          state.statusFilter = '전체';
+          closeDialog();
+          renderAll();
+          showToast(`${name} 탭이 추가되었습니다.`);
+        });
+      }
+
+      // Header & Toolbar Listeners
+      document.getElementById('modeAdminBtn').addEventListener('click', () => {
+        state.mode = 'admin';
+        renderAll();
+      });
+      document.getElementById('modeClientBtn').addEventListener('click', () => {
+        state.mode = 'client';
+        renderAll();
+      });
+
+      document.getElementById('primaryNav').addEventListener('click', (e) => {
+        const btn = e.target.closest('.primary-nav-btn');
+        if (!btn) return;
+        const nav = btn.dataset.nav;
+        if (nav === 'months') {
+          const fallback = state.data.months[0] ? state.data.months[0].id : 'proposals';
+          state.activeTab = state.data.months.some((m) => m.id === state.lastMonthId) ? state.lastMonthId : fallback;
+        } else {
+          state.activeTab = nav;
+        }
+        state.categoryFilter = '전체';
+        state.statusFilter = '전체';
+        state.searchQuery = '';
+        renderAll();
+      });
+
+      document.getElementById('tabsList').addEventListener('click', (e) => {
+        const btn = e.target.closest('.tab-btn');
+        if (!btn) return;
+        state.activeTab = btn.dataset.tab;
+        state.categoryFilter = '전체';
+        state.statusFilter = '전체';
+        state.searchQuery = '';
+        renderAll();
+      });
+
+      document.getElementById('addMonthBtn').addEventListener('click', openAddMonthDialog);
+
+      document.getElementById('deleteMonthBtn').addEventListener('click', () => {
+        const month = getCurrentMonth();
+        if (!month || month.isDefault || state.data.months.length <= 1) return;
+        openDialog(
+          '월 탭 삭제',
+          `<p style="margin:0;font-size:14px;"><strong>${escapeHtml(month.name)}</strong> 탭과 안의 ${month.items.length}개 항목을 삭제할까요?</p>`,
+          `<div style="margin-left:auto;display:flex;gap:8px;">
+            <button type="button" class="btn" id="dlgCancel">취소</button>
+            <button type="button" class="btn btn-danger" id="dlgConfirm">삭제</button>
+          </div>`
+        );
+        document.getElementById('dlgCancel').addEventListener('click', closeDialog);
+        document.getElementById('dlgConfirm').addEventListener('click', () => {
+          state.data.months = state.data.months.filter((m) => m.id !== month.id);
+          state.activeTab = state.data.months[0].id;
+          saveState();
+          closeDialog();
+          renderAll();
+          showToast(`${month.name} 탭이 삭제되었습니다.`);
+        });
+      });
+
+      document.getElementById('addItemBtn').addEventListener('click', () => {
+        if (state.activeTab === 'proposals') {
+          openProposalUploadModal(1);
+        } else if (state.activeTab === 'calendar') {
+          const defaultMonth = state.calendarMonth === 'all' ? '01' : String(state.calendarMonth + 1).padStart(2, '0');
+          openCalendarDayModal(`2027-${defaultMonth}-01`);
+        } else {
+          const month = getCurrentMonth();
+          if (!month) return;
+          const maxOrder = month.items.reduce((acc, i) => Math.max(acc, Number(i.order) || 0), 0);
+          const defaultCat = getCatNames()[0] || '정보형';
+          openItemEditor({
+            id: makeId('item'),
+            order: maxOrder + 1,
+            category: defaultCat,
+            status: '기획 확정',
+            title: '',
+              videoUrl: '',
+            referenceUrls: [],
+            feedback: ''
+          }, true);
+        }
+      });
+
+      function openManageCategoriesDialog() {
+        const cats = getCategories().map((c) => ({ ...c }));
+
+        function renderRows() {
+          const rowsHtml = cats.map((c, idx) => `
+            <div class="cat-manage-row" data-cat-idx="${idx}">
+              <input class="form-input" type="text" data-cat-name="${idx}" value="${escapeHtml(c.name)}" placeholder="분류 이름" />
+              <select class="form-select" data-cat-tone="${idx}">
+                ${TONE_OPTIONS.map((t) => `<option value="${t.key}" ${c.tone === t.key ? 'selected' : ''}>${t.label}</option>`).join('')}
+              </select>
+              <button type="button" class="btn btn-sm btn-danger" data-cat-del="${idx}" ${cats.length <= 1 ? 'disabled' : ''}>삭제</button>
+            </div>
+          `).join('');
+
+          const body = `
+            <p style="margin:0 0 12px;font-size:13px;color:var(--text-muted);">
+              분류 이름을 수정(예: 유머 → 유머형)하거나 새 분류를 추가할 수 있습니다. 저장하면 모든 카드와 필터에 즉시 반영됩니다.
+            </p>
+            <div id="catManageList">${rowsHtml}</div>
+            <button type="button" class="btn btn-sm" id="addCatRowBtn" style="margin-top:6px;">+ 새 분류 추가</button>
+          `;
+          const footer = `
+            <div style="margin-left:auto;display:flex;gap:8px;">
+              <button type="button" class="btn" id="dlgCancel">취소</button>
+              <button type="button" class="btn btn-primary" id="saveCatsBtn">적용하기</button>
+            </div>
+          `;
+          openDialog('분류 관리', body, footer);
+
+          document.querySelectorAll('[data-cat-name]').forEach((inp) => {
+            inp.addEventListener('input', (e) => {
+              cats[Number(e.target.dataset.catName)].name = e.target.value;
+            });
+          });
+          document.querySelectorAll('[data-cat-tone]').forEach((sel) => {
+            sel.addEventListener('change', (e) => {
+              cats[Number(e.target.dataset.catTone)].tone = e.target.value;
+            });
+          });
+          document.querySelectorAll('[data-cat-del]').forEach((btn) => {
+            btn.addEventListener('click', (e) => {
+              if (cats.length <= 1) return;
+              cats.splice(Number(e.target.dataset.catDel), 1);
+              renderRows();
+            });
+          });
+          document.getElementById('addCatRowBtn').addEventListener('click', () => {
+            cats.push({ id: makeId('cat'), name: '', tone: 'slate' });
+            renderRows();
+          });
+          document.getElementById('dlgCancel').addEventListener('click', closeDialog);
+          document.getElementById('saveCatsBtn').addEventListener('click', () => {
+            const cleaned = cats
+              .map((c) => ({ id: c.id, name: c.name.trim(), tone: c.tone }))
+              .filter((c) => c.name.length > 0);
+            if (!cleaned.length) {
+              showToast('최소 1개 이상의 분류 이름이 필요합니다.');
+              return;
+            }
+            const uniqueNames = new Set(cleaned.map((c) => c.name));
+            if (uniqueNames.size !== cleaned.length) {
+              showToast('중복되는 분류 이름이 있습니다.');
+              return;
+            }
+            // Build rename map by category id
+            const prevById = {};
+            getCategories().forEach((c) => { prevById[c.id] = c.name; });
+            const renameMap = {};
+            cleaned.forEach((c) => {
+              if (prevById[c.id] && prevById[c.id] !== c.name) {
+                renameMap[prevById[c.id]] = c.name;
+              }
+            });
+            const fallbackName = cleaned[0].name;
+            state.data.months.forEach((m) => {
+              m.items.forEach((item) => {
+                if (renameMap[item.category]) {
+                  item.category = renameMap[item.category];
+                } else if (!uniqueNames.has(item.category)) {
+                  item.category = fallbackName;
+                }
+              });
+            });
+            if (state.categoryFilter !== '전체') {
+              if (renameMap[state.categoryFilter]) {
+                state.categoryFilter = renameMap[state.categoryFilter];
+              } else if (!uniqueNames.has(state.categoryFilter)) {
+                state.categoryFilter = '전체';
+              }
+            }
+            state.data.categories = cleaned;
+            saveState();
+            closeDialog();
+            renderMain();
+            showToast('분류 설정이 저장되었습니다.');
+          });
+        }
+        renderRows();
+      }
+
+      document.getElementById('manageCatsBtn').addEventListener('click', openManageCategoriesDialog);
+
+
+      // 현재 내용과 기획안 파일을 모두 담은 index.html 저장
+      function blobToBase64(blob) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(String(reader.result).split(',')[1] || '');
+          reader.onerror = () => reject(reader.error);
+          reader.readAsDataURL(blob);
+        });
+      }
+      document.getElementById('exportSiteBtn').addEventListener('click', async () => {
+        const files = {};
+        let missing = 0;
+        for (const mp of state.data.monthlyProposals) {
+          for (const f of mp.files || []) {
+            const blob = await idbGetFile(f.id);
+            if (!blob) { missing++; continue; }
+            files[f.id] = { type: blob.type || f.type || '', base64: await blobToBase64(blob) };
+          }
+        }
+        const json = JSON.stringify({ data: state.data, files }).replace(/</g, '\\u003c');
+        const html = PAGE_SOURCE.replace(
+          /(<script id="site-data" type="application\/json">)[\s\S]*?(<\/script>)/,
+          (_, open, close) => open + json + close
+        );
+        const url = URL.createObjectURL(new Blob([html], { type: 'text/html;charset=utf-8' }));
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'index.html';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 5000);
+        showToast(missing ? `저장했습니다. 원본이 없는 파일 ${missing}개는 빠졌습니다.` : '웹사이트 파일(index.html)이 저장되었습니다.');
+      });
+
+      // JSON Backup Export / Import
+      document.getElementById('exportJsonBtn').addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify(state.data, null, 2)], { type: 'application/json;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        const d = new Date();
+        const pad = (n) => String(n).padStart(2, '0');
+        a.href = url;
+        a.download = `정직한폰가게_릴스보드_${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}.json`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('JSON 백업 파일이 저장되었습니다.');
+      });
+
+      document.getElementById('importJsonBtn').addEventListener('click', () => {
+        document.getElementById('importFileInput').click();
+      });
+      document.getElementById('importFileInput').addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          try {
+            const parsed = JSON.parse(String(ev.target.result || ''));
+            if (!parsed || !Array.isArray(parsed.months)) {
+              throw new Error('Invalid format');
+            }
+            if (!Array.isArray(parsed.categories) || parsed.categories.length === 0) parsed.categories = getDefaultCategories();
+            if (!Array.isArray(parsed.monthlyProposals) || parsed.monthlyProposals.length !== 12) parsed.monthlyProposals = getDefaultMonthlyProposals();
+            if (!Array.isArray(parsed.calendarEvents)) parsed.calendarEvents = getInitialData().calendarEvents;
+            state.data = migrateData(parsed);
+            if (
+              state.activeTab !== 'proposals' &&
+              state.activeTab !== 'calendar' &&
+              !state.data.months.some((m) => m.id === state.activeTab)
+            ) {
+              state.activeTab = state.data.months[0] ? state.data.months[0].id : 'proposals';
+            }
+            saveState();
+            renderAll();
+            showToast('백업 데이터를 성공적으로 불러왔습니다.');
+          } catch (err) {
+            showToast('올바른 JSON 백업 파일이 아닙니다.');
+          }
+          e.target.value = '';
+        };
+        reader.readAsText(file, 'utf-8');
+      });
+
+      // Delegated Main Actions
+      document.getElementById('mainContent').addEventListener('click', (e) => {
+        const target = e.target.closest('[data-action]');
+        if (!target) return;
+        const action = target.dataset.action;
+        const id = target.dataset.id;
+
+        if (action === 'edit') {
+          const month = getCurrentMonth();
+          const item = month && month.items.find((i) => i.id === id);
+          if (item) openItemEditor(item, false);
+        } else if (action === 'view') {
+          const month = getCurrentMonth();
+          const item = month && month.items.find((i) => i.id === id);
+          if (item) openItemReadonly(item);
+        } else if (action === 'delete') {
+          confirmDeleteItem(id);
+        } else if (action === 'edit-prop') {
+          const prop = state.data.proposals.find((p) => p.id === id);
+          if (prop) openProposalEditor(prop, false);
+        } else if (action === 'view-prop') {
+          const prop = state.data.proposals.find((p) => p.id === id);
+          if (prop) openProposalReadonly(prop);
+        } else if (action === 'delete-prop') {
+          confirmDeleteProposal(id);
+        } else if (action === 'cal-day') {
+          openCalendarDayModal(target.dataset.date);
+        } else if (action === 'preview-file') {
+          previewProposalFile(target.dataset.fid, target.dataset.fname, target.dataset.ftype);
+        } else if (action === 'download-file') {
+          downloadProposalFile(target.dataset.fid, target.dataset.fname);
+        } else if (action === 'toggle-expand') {
+          e.stopPropagation();
+          if (state.expandedCompleted.has(id)) {
+            state.expandedCompleted.delete(id);
+          } else {
+            state.expandedCompleted.add(id);
+          }
+          renderMain();
+        } else if (action === 'set-status') {
+          e.stopPropagation();
+          const month = getCurrentMonth();
+          const item = month && month.items.find((i) => i.id === id);
+          if (!item || item.status === target.dataset.status) return;
+          item.status = target.dataset.status;
+          if (item.status === '업로드 완료') {
+            state.expandedCompleted.delete(item.id);
+          }
+          saveState();
+          renderMain();
+          showToast(item.status === '업로드 완료'
+            ? `${String(item.order).padStart(2, '0')}번이 업로드 완료 처리되어 접혔습니다.`
+            : `${String(item.order).padStart(2, '0')}번 상태가 「${item.status}」로 변경되었습니다.`);
+        } else if (action === 'quick-clear-video') {
+          e.stopPropagation();
+          const month = getCurrentMonth();
+          const item = month && month.items.find((i) => i.id === id);
+          if (!item) return;
+          item.videoUrl = '';
+          saveState();
+          renderMain();
+          showToast('영상 링크가 삭제되었습니다.');
+        } else if (action === 'quick-del-item-file') {
+          e.stopPropagation();
+          const month = getCurrentMonth();
+          const item = month && month.items.find((i) => i.id === id);
+          if (!item) return;
+          if (item.proposalFileId) idbDeleteFile(item.proposalFileId);
+          item.proposalFileId = '';
+          item.proposalFileName = '';
+          item.proposalFileSize = '';
+          item.proposalFileType = '';
+          saveState();
+          renderMain();
+          showToast('기획안 파일이 삭제되었습니다.');
+        } else if (action === 'open-prop-upload') {
+          e.stopPropagation();
+          openProposalUploadModal(Number(target.dataset.month));
+        } else if (action === 'del-month-prop-link') {
+          e.stopPropagation();
+          const monthNum = Number(target.dataset.month);
+          const lid = target.dataset.lid;
+          const mp = state.data.monthlyProposals.find((m) => m.month === monthNum);
+          if (!mp) return;
+          mp.links = (mp.links || []).filter((lk) => lk.id !== lid);
+          saveState();
+          renderTabs();
+          renderMain();
+          showToast(`${monthNum}월 기획안 링크가 삭제되었습니다.`);
+        } else if (action === 'del-month-prop-file') {
+          e.stopPropagation();
+          const monthNum = Number(target.dataset.month);
+          const fid = target.dataset.fid;
+          const mp = state.data.monthlyProposals.find((m) => m.month === monthNum);
+          if (!mp) return;
+          if (fid) idbDeleteFile(fid);
+          mp.files = (mp.files || []).filter((f) => f.id !== fid);
+          saveState();
+          renderTabs();
+          renderMain();
+          showToast(`${monthNum}월 기획안 파일이 삭제되었습니다.`);
+        }
+      });
+
+      document.getElementById('mainContent').addEventListener('change', (e) => {
+        const catSel = e.target.closest('[data-action="quick-category"]');
+        if (catSel) {
+          const month = getCurrentMonth();
+          const item = month && month.items.find((i) => i.id === catSel.dataset.id);
+          if (!item) return;
+          item.category = catSel.value;
+          saveState();
+          renderMain();
+          showToast(`${String(item.order).padStart(2, '0')}번 분류가 「${item.category}」로 변경되었습니다.`);
+          return;
+        }
+        const sel = e.target.closest('[data-action="quick-status"]');
+        if (sel) {
+          const month = getCurrentMonth();
+          const item = month && month.items.find((i) => i.id === sel.dataset.id);
+          if (!item) return;
+          item.status = sel.value;
+          saveState();
+          renderMain();
+          showToast(`${String(item.order).padStart(2, '0')}번 상태가 「${item.status}」로 변경되었습니다.`);
+          return;
+        }
+        const propSel = e.target.closest('[data-action="quick-prop-status"]');
+        if (propSel) {
+          const prop = state.data.proposals.find((p) => p.id === propSel.dataset.id);
+          if (!prop) return;
+          prop.status = propSel.value;
+          saveState();
+          renderMain();
+          showToast(`기획안 상태가 「${prop.status}」로 변경되었습니다.`);
+        }
+      });
+
+      // Close Modals
+      document.getElementById('drawerCloseBtn').addEventListener('click', closeDrawer);
+      document.getElementById('drawerBackdrop').addEventListener('click', (e) => {
+        if (e.target.id === 'drawerBackdrop') closeDrawer();
+      });
+      document.getElementById('dialogCloseBtn').addEventListener('click', closeDialog);
+      document.getElementById('dialogBackdrop').addEventListener('click', (e) => {
+        if (e.target.id === 'dialogBackdrop') closeDialog();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeDrawer();
+          closeDialog();
+        }
+      });
+
+      // Initial render
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
